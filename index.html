@@ -258,11 +258,82 @@
       </div>
     </section>
 
-    <!-- 4 KPI SUMMARY CARDS -->
+    <!-- DEDICATED MONTHLY SUMMARY CARD WITH MONTH SWITCHER -->
+    <section class="glass-strong rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+              🗓️ ยอดสรุปรายเดือน
+            </span>
+            <span id="summaryScopeBadge" class="text-xs text-slate-500 dark:text-slate-400">
+              ภาพรวมทุกเดือน
+            </span>
+          </div>
+          <h2 id="summaryMonthTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
+            สรุปการชาร์จ • ทุกเดือน
+          </h2>
+        </div>
+
+        <!-- Month Switcher Controls (Prev / Dropdown / Next) -->
+        <div class="flex items-center gap-2 self-start md:self-auto">
+          <button type="button" onclick="stepSummaryMonth(-1)" title="เดือนก่อนหน้า" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+            ◀
+          </button>
+          <select id="summaryMonthSwitcher" onchange="handleMonthSelectionChange(this.value)" aria-label="เลือกเดือนที่ต้องการดูยอดสรุป" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 cursor-pointer">
+            <option value="ALL">ทุกเดือน (ภาพรวม)</option>
+          </select>
+          <button type="button" onclick="stepSummaryMonth(1)" title="เดือนถัดไป" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+            ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Monthly Summary Metrics Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>ค่าไฟเดือนที่เลือก</span>
+            <span>💵</span>
+          </div>
+          <div id="sumCost" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5">฿0.00</div>
+          <div id="sumAvgRate" class="text-xs text-emerald-600 dark:text-emerald-300 mt-1">เฉลี่ย ฿0.00 / หน่วย</div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>หน่วยไฟรวม Loss</span>
+            <span>⚡</span>
+          </div>
+          <div id="sumGrossKwh" class="text-2xl font-bold text-cyan-600 dark:text-cyan-300 mt-1.5">0.00 kWh</div>
+          <div id="sumNetKwh" class="text-xs text-slate-500 dark:text-slate-400 mt-1">ไฟเข้าแบตสุทธิ 0.00 kWh</div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>จำนวนครั้งที่ชาร์จ</span>
+            <span>🔌</span>
+          </div>
+          <div id="sumCount" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5">0 ครั้ง</div>
+          <div id="sumAddedPct" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เปอร์เซ็นต์ชาร์จรวม +0%</div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+          <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>ลด CO₂ &amp; คะแนน LFP</span>
+            <span>🌿</span>
+          </div>
+          <div id="sumCo2" class="text-2xl font-bold text-lime-600 dark:text-lime-300 mt-1.5">0.00 kg</div>
+          <div id="sumScore" class="text-xs text-slate-500 dark:text-slate-400 mt-1">คะแนนถนอมแบตเฉลี่ย - / 100</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ALL-TIME KPI SUMMARY CARDS -->
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       <div class="glass rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span>ค่าไฟบ้านสะสม</span>
+          <span>ค่าไฟบ้านสะสมทั้งหมด</span>
           <span class="text-base">💸</span>
         </div>
         <div id="kpiCost" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">฿0.00</div>
@@ -271,7 +342,7 @@
 
       <div class="glass rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span>พลังงานไฟรวม</span>
+          <span>พลังงานไฟรวมทั้งหมด</span>
           <span class="text-base">🔋</span>
         </div>
         <div id="kpiKwh" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
@@ -282,7 +353,7 @@
 
       <div class="glass rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span>ลดการปล่อย CO₂</span>
+          <span>ลดการปล่อย CO₂ สะสม</span>
           <span class="text-base">🌱</span>
         </div>
         <div id="kpiCo2" class="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-300 mt-2">
@@ -293,7 +364,7 @@
 
       <div class="glass rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span>คะแนนถนอมแบต LFP</span>
+          <span>คะแนนถนอมแบต LFP เฉลี่ย</span>
           <span class="text-base">💚</span>
         </div>
         <div id="kpiScore" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
@@ -529,7 +600,7 @@
           <p class="text-xs text-slate-500 dark:text-slate-400">ข้อมูลบันทึกรายครั้ง เรียงจากล่าสุดไปเก่าสุด</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <select id="monthFilter" onchange="renderAll()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400">
+          <select id="monthFilter" onchange="handleMonthSelectionChange(this.value)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400">
             <option value="ALL">ทุกเดือน</option>
           </select>
           <button type="button" onclick="clearLocalLogs()" class="px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/30 transition cursor-pointer">
@@ -792,6 +863,7 @@
     let costChartInstance = null;
     let co2ChartInstance = null;
     let manualCumulativeOverride = false;
+    let selectedMonthKey = 'ALL';
 
     // --- THEME MANAGEMENT (LIGHT / DARK MODE) ---
     function isDarkMode() {
@@ -987,7 +1059,6 @@
         prevBill = tierBill;
       }
 
-      // Beyond top tier (800 kWh): extrapolate using top tier marginal rate
       const last = tiers[tiers.length - 1];
       const beforeLast = tiers[tiers.length - 2] || { units: 0, bill: 0 };
       const topSpan = Number(last.units) - Number(beforeLast.units);
@@ -1054,7 +1125,6 @@
         effectiveRate = unitRate;
       }
 
-      // LFP battery care score: less penalty for topping up than NMC, penalize deep discharge < 15%
       let penalty = 0;
       if (s < 15) penalty += (15 - s) * 1.3;
       if (e > 95) penalty += (e - 95) * 0.6;
@@ -1136,6 +1206,43 @@
       const s = Number(document.getElementById('startSoc').value || 0);
       document.getElementById('endSoc').value = Math.min(100, s + step);
       updateLivePreview();
+    }
+
+    // --- MONTH SWITCHER & FILTER SYNC ---
+    function getSortedMonthsDesc() {
+      return [...new Set(logs.map(l => l.monthKey).filter(Boolean))].sort().reverse();
+    }
+
+    function handleMonthSelectionChange(newMonthKey) {
+      selectedMonthKey = newMonthKey || 'ALL';
+      renderAll();
+    }
+
+    function stepSummaryMonth(delta) {
+      const months = getSortedMonthsDesc();
+      if (!months.length) return;
+      // Order choices as: ['ALL', ...months] (newest first)
+      const choices = ['ALL', ...months];
+      const idx = choices.indexOf(selectedMonthKey);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + choices.length) % choices.length;
+      selectedMonthKey = choices[nextIdx];
+      renderAll();
+    }
+
+    function formatMonthLabel(monthKey) {
+      if (!monthKey || monthKey === 'ALL') return 'ทุกเดือน (ภาพรวม)';
+      const parts = String(monthKey).split('-');
+      if (parts.length !== 2) return monthKey;
+      const year = Number(parts[0]);
+      const monthIdx = Number(parts[1]) - 1;
+      const thaiMonths = [
+        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      ];
+      if (monthIdx >= 0 && monthIdx < 12) {
+        return `${thaiMonths[monthIdx]} ${year} (${monthKey})`;
+      }
+      return monthKey;
     }
 
     // --- GOOGLE SHEET SYNC (12-COLUMN ALIGNED A-L) ---
@@ -1275,6 +1382,7 @@
         return;
       }
       logs = [];
+      selectedMonthKey = 'ALL';
       saveLogsToStorage();
       syncCumulativeInputWithDate();
       updateLivePreview();
@@ -1287,7 +1395,8 @@
         { date: '2026-10-12', startSoc: 30, endSoc: 80, tariffMode: 'Flat', prevKwh: 0, note: 'ชาร์จไฟบ้านเรทปกติ' },
         { date: '2026-10-25', startSoc: 22, endSoc: 85, tariffMode: 'Progressive', prevKwh: 180, note: 'คิดตามหน่วยสะสม 180→215' },
         { date: '2026-11-08', startSoc: 28, endSoc: 80, tariffMode: 'Progressive', prevKwh: 320, note: 'คิดตามหน่วยสะสม 320→351' },
-        { date: '2026-11-22', startSoc: 25, endSoc: 100, tariffMode: 'Off-Peak', prevKwh: 0, note: 'บาลานซ์เซลล์ LFP เต็ม 100%' }
+        { date: '2026-11-22', startSoc: 25, endSoc: 100, tariffMode: 'Off-Peak', prevKwh: 0, note: 'บาลานซ์เซลล์ LFP เต็ม 100%' },
+        { date: '2026-12-04', startSoc: 24, endSoc: 85, tariffMode: 'Flat', prevKwh: 0, note: 'ชาร์จไฟบ้านเดือนธันวาคม' }
       ];
       const added = samples.map((s, idx) => {
         const m = calcMetrics(s.startSoc, s.endSoc, s.tariffMode, s.prevKwh);
@@ -1312,7 +1421,7 @@
       syncCumulativeInputWithDate();
       updateLivePreview();
       renderAll();
-      showToast('เติมข้อมูลตัวอย่าง 4 รายการแล้วครับ', 'success');
+      showToast('เติมข้อมูลตัวอย่าง 5 รายการแล้วครับ', 'success');
 
       if (config.webhookUrl) {
         for (const item of added) {
@@ -1322,7 +1431,7 @@
       }
     }
 
-    // --- RENDER DASHBOARD & TABLE ---
+    // --- RENDER DASHBOARD, MONTHLY SUMMARY & TABLE ---
     function renderAll() {
       const cap = Number(config.capacityKwh);
       const lossPct = Math.round(config.lossRate * 100);
@@ -1339,17 +1448,60 @@
       document.getElementById('heroSpec80').textContent = `~฿${est60.toFixed(2)}`;
       document.getElementById('heroSpecFull').textContent = `~฿${est100.toFixed(2)}`;
 
+      // Sync month options across both Monthly Summary Switcher and Table Month Filter
+      const uniqueMonths = getSortedMonthsDesc();
+      if (selectedMonthKey !== 'ALL' && !uniqueMonths.includes(selectedMonthKey)) {
+        selectedMonthKey = 'ALL';
+      }
+
+      const monthOptionsHtml = `<option value="ALL">ทุกเดือน (ภาพรวม)</option>` +
+        uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
+
+      const summarySwitcher = document.getElementById('summaryMonthSwitcher');
       const monthFilter = document.getElementById('monthFilter');
-      const currentFilter = monthFilter.value || 'ALL';
-      const uniqueMonths = [...new Set(logs.map(l => l.monthKey).filter(Boolean))].sort().reverse();
-      monthFilter.innerHTML = `<option value="ALL">ทุกเดือน</option>` +
-        uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-      monthFilter.value = uniqueMonths.includes(currentFilter) ? currentFilter : 'ALL';
+      if (summarySwitcher) {
+        summarySwitcher.innerHTML = monthOptionsHtml;
+        summarySwitcher.value = selectedMonthKey;
+      }
+      if (monthFilter) {
+        monthFilter.innerHTML = `<option value="ALL">ทุกเดือน</option>` +
+          uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        monthFilter.value = selectedMonthKey;
+      }
 
-      const filteredLogs = monthFilter.value === 'ALL'
+      const scopedLogs = selectedMonthKey === 'ALL'
         ? logs
-        : logs.filter(l => l.monthKey === monthFilter.value);
+        : logs.filter(l => l.monthKey === selectedMonthKey);
 
+      // Update Dedicated Monthly Summary Card
+      const sumCost = scopedLogs.reduce((acc, l) => acc + (Number(l.cost) || 0), 0);
+      const sumGross = scopedLogs.reduce((acc, l) => acc + (Number(l.grossKwh) || 0), 0);
+      const sumNet = scopedLogs.reduce((acc, l) => acc + (Number(l.netKwh) || 0), 0);
+      const sumCo2 = scopedLogs.reduce((acc, l) => acc + (Number(l.co2Saved) || 0), 0);
+      const sumPct = scopedLogs.reduce((acc, l) => acc + (Number(l.addedPct) || 0), 0);
+      const sumAvgRate = sumGross > 0 ? sumCost / sumGross : 0;
+      const sumAvgScore = scopedLogs.length
+        ? (scopedLogs.reduce((acc, l) => acc + (Number(l.score) || 0), 0) / scopedLogs.length).toFixed(1)
+        : null;
+
+      document.getElementById('summaryScopeBadge').textContent = selectedMonthKey === 'ALL'
+        ? 'แสดงยอดรวมทุกเดือนที่มีข้อมูล'
+        : `รหัสเดือน ${selectedMonthKey}`;
+      document.getElementById('summaryMonthTitle').textContent = selectedMonthKey === 'ALL'
+        ? 'สรุปการชาร์จ • ทุกเดือน (ภาพรวม)'
+        : `สรุปการชาร์จ • ${formatMonthLabel(selectedMonthKey)}`;
+      document.getElementById('sumCost').textContent = `฿${sumCost.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('sumAvgRate').textContent = `เฉลี่ย ฿${sumAvgRate.toFixed(2)} / หน่วย`;
+      document.getElementById('sumGrossKwh').textContent = `${sumGross.toFixed(2)} kWh`;
+      document.getElementById('sumNetKwh').textContent = `ไฟเข้าแบตสุทธิ ${sumNet.toFixed(2)} kWh`;
+      document.getElementById('sumCount').textContent = `${scopedLogs.length} ครั้ง`;
+      document.getElementById('sumAddedPct').textContent = `เปอร์เซ็นต์ชาร์จรวม +${sumPct}%`;
+      document.getElementById('sumCo2').textContent = `${sumCo2.toFixed(2)} kg`;
+      document.getElementById('sumScore').textContent = sumAvgScore !== null
+        ? `คะแนนถนอมแบตเฉลี่ย ${sumAvgScore} / 100`
+        : 'คะแนนถนอมแบตเฉลี่ย - / 100';
+
+      // All-time KPI Summary Cards
       const totalCost = logs.reduce((acc, l) => acc + (Number(l.cost) || 0), 0);
       const totalGrossKwh = logs.reduce((acc, l) => acc + (Number(l.grossKwh) || 0), 0);
       const totalCo2 = logs.reduce((acc, l) => acc + (Number(l.co2Saved) || 0), 0);
@@ -1374,8 +1526,9 @@
         document.getElementById('kpiScoreSub').textContent = 'ยังไม่มีข้อมูลการชาร์จ';
       }
 
+      // Render History Table using scopedLogs
       const tbody = document.getElementById('logTableBody');
-      if (!filteredLogs.length) {
+      if (!scopedLogs.length) {
         tbody.innerHTML = `
           <tr>
             <td colspan="10" class="py-10 text-center text-slate-500 dark:text-slate-400">
@@ -1383,7 +1536,7 @@
             </td>
           </tr>`;
       } else {
-        const sorted = [...filteredLogs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        const sorted = [...scopedLogs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
         tbody.innerHTML = sorted.map(item => `
           <tr class="hover:bg-slate-100/80 dark:hover:bg-slate-800/40 transition">
             <td class="py-3 px-3 font-medium text-slate-900 dark:text-white whitespace-nowrap">${escapeHtml(String(item.date))}</td>
@@ -1443,7 +1596,6 @@
       const tooltipText = dark ? '#f8fafc' : '#0f172a';
       const tooltipBorder = dark ? 'rgba(52, 211, 153, 0.35)' : 'rgba(16, 185, 129, 0.35)';
 
-      // 1. Gradient Monthly Cost Bar Chart
       const costCtx = costCanvas.getContext('2d');
       const barGradient = costCtx.createLinearGradient(0, 0, 0, 260);
       barGradient.addColorStop(0, dark ? 'rgba(52, 211, 153, 0.92)' : 'rgba(16, 185, 129, 0.9)');
@@ -1512,7 +1664,6 @@
         }
       });
 
-      // 2. Smooth Area CO2 Saved Chart
       const co2Ctx = co2Canvas.getContext('2d');
       const areaGradient = co2Ctx.createLinearGradient(0, 0, 0, 260);
       areaGradient.addColorStop(0, dark ? 'rgba(56, 189, 248, 0.42)' : 'rgba(14, 165, 233, 0.32)');
