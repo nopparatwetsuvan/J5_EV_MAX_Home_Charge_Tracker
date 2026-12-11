@@ -29,9 +29,9 @@
     body {
       font-family: 'Prompt', 'Inter', sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.12), transparent 40%),
-        #f1f5f9;
+        radial-gradient(circle at 10% 6%, rgba(16, 185, 129, 0.13), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(6, 182, 212, 0.12), transparent 40%),
+        linear-gradient(to bottom, #f8fafc, #eef2f6);
       color: #0f172a;
       min-height: 100vh;
       overflow-x: hidden;
@@ -40,50 +40,79 @@
 
     html.dark body {
       background:
-        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.14), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.08), transparent 45%),
-        #060d16;
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(34, 211, 238, 0.13), transparent 42%),
+        radial-gradient(circle at 50% 96%, rgba(20, 184, 166, 0.08), transparent 48%),
+        #050a12;
       color: #e2e8f0;
     }
 
-    /* Adaptive Glassmorphic Surfaces (Light + Dark) */
-    .glass {
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Futuristic EV Cockpit HUD Surfaces */
+    .hud-panel {
+      position: relative;
       background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow:
+        0 14px 32px -18px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    html.dark .hud-panel {
+      background: linear-gradient(155deg, rgba(13, 21, 36, 0.82), rgba(8, 14, 26, 0.74));
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      box-shadow:
+        0 18px 40px -18px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 0 rgba(148, 163, 184, 0.12);
+    }
+
+    .hud-accent {
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      box-shadow:
+        0 20px 48px -18px rgba(16, 185, 129, 0.22),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
       transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    html.dark .glass {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      box-shadow: 0 14px 35px -15px rgba(0, 0, 0, 0.65);
+    html.dark .hud-accent {
+      background: linear-gradient(150deg, rgba(12, 26, 38, 0.92), rgba(7, 15, 27, 0.88));
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      box-shadow:
+        0 24px 56px -18px rgba(16, 185, 129, 0.2),
+        inset 0 1px 0 0 rgba(110, 231, 183, 0.16);
     }
 
-    .glass-strong {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      box-shadow: 0 24px 55px -15px rgba(15, 23, 42, 0.2);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+    .hud-tile {
+      background: rgba(241, 245, 249, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    html.dark .glass-strong {
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85);
+    html.dark .hud-tile {
+      background: rgba(9, 16, 29, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    html.dark .hud-tile:hover {
+      border-color: rgba(52, 211, 153, 0.28);
     }
 
     @keyframes pulseGlow {
       0%, 100% {
-        box-shadow: 0 0 18px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.28), inset 0 0 12px rgba(255, 255, 255, 0.14);
       }
       50% {
-        box-shadow: 0 0 32px rgba(52, 211, 153, 0.48), inset 0 0 16px rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 32px rgba(34, 211, 238, 0.45), inset 0 0 16px rgba(255, 255, 255, 0.22);
       }
     }
 
@@ -96,11 +125,11 @@
       animation: pulseGlow 2.6s ease-in-out infinite;
       background-image: linear-gradient(
         -45deg,
-        rgba(255, 255, 255, 0.18) 25%,
+        rgba(255, 255, 255, 0.2) 25%,
         transparent 25%,
         transparent 50%,
-        rgba(255, 255, 255, 0.18) 50%,
-        rgba(255, 255, 255, 0.18) 75%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
         transparent 75%,
         transparent
       );
@@ -108,7 +137,7 @@
     }
 
     .charge-glow.is-animating {
-      animation: pulseGlow 2.6s ease-in-out infinite, chargeStripes 1.3s linear infinite;
+      animation: pulseGlow 2.6s ease-in-out infinite, chargeStripes 1.2s linear infinite;
     }
 
     /* Hide spin buttons on SOC number inputs */
@@ -128,10 +157,10 @@
 
   <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-    <!-- TOP HEADER BAR -->
-    <header class="glass rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <!-- TOP HUD STATUS BAR -->
+    <header class="hud-panel rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="flex items-start sm:items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-300 to-cyan-400 flex items-center justify-center text-slate-950 font-bold text-2xl shadow-lg shadow-emerald-500/25 shrink-0">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-300 to-cyan-400 flex items-center justify-center text-slate-950 font-bold text-2xl shadow-lg shadow-emerald-500/25 shrink-0 ring-1 ring-white/30">
           ⚡
         </div>
         <div>
@@ -139,8 +168,11 @@
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               J5 EV Max • Home Charge Tracker
             </h1>
-            <span id="batBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-              50.6 kWh
+            <span id="batBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 tabular-nums">
+              50.6 kWh LFP
+            </span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+              HUD TELEMETRY
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
@@ -151,7 +183,7 @@
 
       <!-- Header Action Buttons + Dark/Light Mode Switch -->
       <div class="flex flex-wrap items-center gap-2">
-        <span id="syncStatusPill" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 flex items-center gap-1.5">
+        <span id="syncStatusPill" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 flex items-center gap-1.5">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="syncStatusText">กำลังเชื่อมต่อ...</span>
         </span>
@@ -180,10 +212,10 @@
       </div>
     </header>
 
-    <!-- VEHICLE HERO SHOWCASE BANNER (Google Drive Photo ID: 180tZ_Lb9Hun3yfpwZZu-FcHdHI_nD7m1) -->
-    <section class="glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <!-- VEHICLE SHOWCASE CARD (Google Drive Photo ID: 180tZ_Lb9Hun3yfpwZZu-FcHdHI_nD7m1) -->
+    <section class="hud-panel rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
       <!-- Vehicle Photo Container (5 cols) -->
-      <div class="lg:col-span-5 relative min-h-[210px] sm:min-h-[240px] bg-gradient-to-br from-slate-200 via-emerald-100/60 to-cyan-100/60 dark:from-slate-900 dark:via-emerald-950/50 dark:to-cyan-950/50 flex items-center justify-center overflow-hidden">
+      <div class="lg:col-span-5 relative min-h-[220px] sm:min-h-[250px] bg-gradient-to-br from-slate-200 via-emerald-100/60 to-cyan-100/60 dark:from-slate-950 dark:via-emerald-950/45 dark:to-cyan-950/45 flex items-center justify-center overflow-hidden">
         <img
           id="heroCarImg"
           src="https://drive.google.com/thumbnail?id=180tZ_Lb9Hun3yfpwZZu-FcHdHI_nD7m1&sz=w1200"
@@ -201,34 +233,34 @@
             <circle cx="52" cy="68" r="6" fill="currentColor"/>
             <circle cx="188" cy="68" r="16" stroke="currentColor" stroke-width="5"/>
             <circle cx="188" cy="68" r="6" fill="currentColor"/>
-            <path d="M116 24L108 38H122L114 52" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M116 24L108 38H122L114 52" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span class="text-xs font-medium text-slate-600 dark:text-slate-300">J5 EV Max • 50.6 kWh Edition</span>
         </div>
 
-        <!-- Subtle Gradient Overlay Badge on Image -->
+        <!-- Subtle Telemetry Badge Overlay on Image -->
         <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-950/75 text-emerald-300 backdrop-blur-md border border-emerald-400/30">
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-950/80 text-emerald-300 backdrop-blur-md border border-emerald-400/35 tabular-nums">
             ⚡ J5 EV MAX • 50.6 kWh
           </span>
-          <span id="heroTariffBadge" class="px-3 py-1 rounded-full text-[11px] font-medium bg-slate-950/75 text-cyan-200 backdrop-blur-md border border-white/15">
+          <span id="heroTariffBadge" class="px-3 py-1 rounded-full text-[11px] font-medium bg-slate-950/80 text-cyan-200 backdrop-blur-md border border-cyan-400/25">
             🏠 เรทปกติ / เหมาจ่าย
           </span>
         </div>
       </div>
 
-      <!-- Vehicle & Quick Insight Summary (7 cols) -->
+      <!-- Vehicle Telemetry & Live SoC Energy Readout (7 cols) -->
       <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-              🚗 My EV Garage
+              🚗 EV Cockpit Telemetry
             </span>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
-              แดชบอร์ดบันทึกการชาร์จไฟบ้าน &amp; ดูแลสุขภาพแบตเตอรี่ LFP
+              ระบบติดตามการชาร์จไฟบ้าน &amp; สุขภาพแบตเตอรี่ LFP
             </h2>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-              ซิงก์ตรงกับแท็บ <code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300">Charge_Log</code> (คอลัมน์ A–L) พร้อมคำนวณค่าไฟบ้านอัตโนมัติ
+              ซิงก์ตรงกับแท็บ <code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800/90 text-emerald-700 dark:text-emerald-300">Charge_Log</code> (คอลัมน์ A–L เริ่มแถวที่ 5)
             </p>
           </div>
           <button type="button" onclick="openModal('settingsModal')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
@@ -236,30 +268,42 @@
           </button>
         </div>
 
+        <!-- Live Telemetry Energy Bar inside Vehicle Card -->
+        <div class="hud-tile rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-600 dark:text-slate-300">Live SoC Telemetry Preview</span>
+            <span id="heroSocTelemetryText" class="font-semibold text-emerald-600 dark:text-emerald-300 tabular-nums">25% → 80% (+55% • 27.83 kWh)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
+            <div id="heroSocStartBar" class="h-full bg-slate-400/70 dark:bg-slate-600 transition-all duration-300" style="width: 25%"></div>
+            <div id="heroSocGainBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 transition-all duration-300" style="width: 55%"></div>
+          </div>
+        </div>
+
         <!-- Mini Spec & Rate Highlights -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-3">
+          <div class="hud-tile rounded-2xl p-3">
             <div class="text-[11px] text-slate-500 dark:text-slate-400">ความจุแบตสุทธิ</div>
-            <div id="heroSpecCap" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">50.6 kWh</div>
+            <div id="heroSpecCap" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">50.6 kWh</div>
           </div>
-          <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-3">
+          <div class="hud-tile rounded-2xl p-3">
             <div class="text-[11px] text-slate-500 dark:text-slate-400">ค่าไฟเรทปกติ (Flat)</div>
-            <div id="heroSpecFlat" class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-300 mt-0.5">฿4.40 / หน่วย</div>
+            <div id="heroSpecFlat" class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-300 mt-0.5 tabular-nums">฿4.40 / หน่วย</div>
           </div>
-          <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-3">
+          <div class="hud-tile rounded-2xl p-3">
             <div class="text-[11px] text-slate-500 dark:text-slate-400">ชาร์จ 20% → 80%</div>
-            <div id="heroSpec80" class="text-sm sm:text-base font-bold text-cyan-600 dark:text-cyan-300 mt-0.5">~฿146.94</div>
+            <div id="heroSpec80" class="text-sm sm:text-base font-bold text-cyan-600 dark:text-cyan-300 mt-0.5 tabular-nums">~฿146.94</div>
           </div>
-          <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-3">
+          <div class="hud-tile rounded-2xl p-3">
             <div class="text-[11px] text-slate-500 dark:text-slate-400">ชาร์จเต็ม 0% → 100%</div>
-            <div id="heroSpecFull" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">~฿244.90</div>
+            <div id="heroSpecFull" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">~฿244.90</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- DEDICATED MONTHLY SUMMARY CARD WITH MONTH SWITCHER -->
-    <section class="glass-strong rounded-3xl p-5 sm:p-6 space-y-5">
+    <section class="hud-accent rounded-3xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-4">
         <div>
           <div class="flex items-center gap-2">
@@ -268,7 +312,7 @@
             </span>
           </div>
           <!-- Displays ONLY the numbered Thai month abbreviation + year (e.g. "12 ธ.ค. 2026") -->
-          <h2 id="summaryMonthTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
+          <h2 id="summaryMonthTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5 tabular-nums">
             12 ธ.ค. 2026
           </h2>
         </div>
@@ -278,7 +322,7 @@
           <button type="button" onclick="stepSummaryMonth(-1)" title="เดือนก่อนหน้า" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
             ◀
           </button>
-          <select id="summaryMonthSwitcher" onchange="handleMonthSelectionChange(this.value)" aria-label="เลือกเดือนที่ต้องการดูยอดสรุป" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 cursor-pointer">
+          <select id="summaryMonthSwitcher" onchange="handleMonthSelectionChange(this.value)" aria-label="เลือกเดือนที่ต้องการดูยอดสรุป" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 cursor-pointer tabular-nums">
             <option value="2026-12">12 ธ.ค. 2026</option>
           </select>
           <button type="button" onclick="stepSummaryMonth(1)" title="เดือนถัดไป" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
@@ -289,83 +333,83 @@
 
       <!-- 4 Monthly Summary Metrics Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+        <div class="hud-tile rounded-2xl p-4">
           <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
             <span>ค่าไฟเดือนที่เลือก</span>
             <span>💵</span>
           </div>
-          <div id="sumCost" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5">฿0.00</div>
-          <div id="sumAvgRate" class="text-xs text-emerald-600 dark:text-emerald-300 mt-1">เฉลี่ย ฿0.00 / หน่วย</div>
+          <div id="sumCost" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5 tabular-nums">฿0.00</div>
+          <div id="sumAvgRate" class="text-xs text-emerald-600 dark:text-emerald-300 mt-1 tabular-nums">เฉลี่ย ฿0.00 / หน่วย</div>
         </div>
 
-        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+        <div class="hud-tile rounded-2xl p-4">
           <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
             <span>หน่วยไฟรวม Loss</span>
             <span>⚡</span>
           </div>
-          <div id="sumGrossKwh" class="text-2xl font-bold text-cyan-600 dark:text-cyan-300 mt-1.5">0.00 kWh</div>
-          <div id="sumNetKwh" class="text-xs text-slate-500 dark:text-slate-400 mt-1">ไฟเข้าแบตสุทธิ 0.00 kWh</div>
+          <div id="sumGrossKwh" class="text-2xl font-bold text-cyan-600 dark:text-cyan-300 mt-1.5 tabular-nums">0.00 kWh</div>
+          <div id="sumNetKwh" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">ไฟเข้าแบตสุทธิ 0.00 kWh</div>
         </div>
 
-        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+        <div class="hud-tile rounded-2xl p-4">
           <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
             <span>จำนวนครั้งที่ชาร์จ</span>
             <span>🔌</span>
           </div>
-          <div id="sumCount" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5">0 ครั้ง</div>
-          <div id="sumAddedPct" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เปอร์เซ็นต์ชาร์จรวม +0%</div>
+          <div id="sumCount" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5 tabular-nums">0 ครั้ง</div>
+          <div id="sumAddedPct" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">เปอร์เซ็นต์ชาร์จรวม +0%</div>
         </div>
 
-        <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4">
+        <div class="hud-tile rounded-2xl p-4">
           <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
             <span>ลด CO₂ &amp; คะแนน LFP</span>
             <span>🌿</span>
           </div>
-          <div id="sumCo2" class="text-2xl font-bold text-lime-600 dark:text-lime-300 mt-1.5">0.00 kg</div>
-          <div id="sumScore" class="text-xs text-slate-500 dark:text-slate-400 mt-1">คะแนนถนอมแบตเฉลี่ย - / 100</div>
+          <div id="sumCo2" class="text-2xl font-bold text-lime-600 dark:text-lime-300 mt-1.5 tabular-nums">0.00 kg</div>
+          <div id="sumScore" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">คะแนนถนอมแบตเฉลี่ย - / 100</div>
         </div>
       </div>
     </section>
 
     <!-- 4 ALL-TIME KPI SUMMARY CARDS -->
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <div class="glass rounded-2xl p-5">
+      <div class="hud-panel rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>ค่าไฟบ้านสะสมทั้งหมด</span>
           <span class="text-base">💸</span>
         </div>
-        <div id="kpiCost" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">฿0.00</div>
-        <div id="kpiCostSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">ชาร์จทั้งหมด 0 ครั้ง</div>
+        <div id="kpiCost" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2 tabular-nums">฿0.00</div>
+        <div id="kpiCostSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">ชาร์จทั้งหมด 0 ครั้ง</div>
       </div>
 
-      <div class="glass rounded-2xl p-5">
+      <div class="hud-panel rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>พลังงานไฟรวมทั้งหมด</span>
           <span class="text-base">🔋</span>
         </div>
-        <div id="kpiKwh" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
+        <div id="kpiKwh" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2 tabular-nums">
           0.00 <span class="text-sm font-normal text-slate-500 dark:text-slate-400">kWh</span>
         </div>
-        <div id="kpiKwhSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">คิดจากแบต 50.6 kWh + Loss 10%</div>
+        <div id="kpiKwhSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">คิดจากแบต 50.6 kWh + Loss 10%</div>
       </div>
 
-      <div class="glass rounded-2xl p-5">
+      <div class="hud-panel rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>ลดการปล่อย CO₂ สะสม</span>
           <span class="text-base">🌱</span>
         </div>
-        <div id="kpiCo2" class="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-300 mt-2">
+        <div id="kpiCo2" class="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-300 mt-2 tabular-nums">
           0.00 <span class="text-sm font-normal text-slate-500 dark:text-slate-400">kg</span>
         </div>
-        <div id="kpiTrees" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">เทียบเท่าปลูกต้นไม้ ~0.00 ต้น/ปี</div>
+        <div id="kpiTrees" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">เทียบเท่าปลูกต้นไม้ ~0.00 ต้น/ปี</div>
       </div>
 
-      <div class="glass rounded-2xl p-5">
+      <div class="hud-panel rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>คะแนนถนอมแบต LFP เฉลี่ย</span>
           <span class="text-base">💚</span>
         </div>
-        <div id="kpiScore" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
+        <div id="kpiScore" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2 tabular-nums">
           - <span class="text-sm font-normal text-slate-500 dark:text-slate-400">/ 100</span>
         </div>
         <div id="kpiScoreSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">ยังไม่มีข้อมูลการชาร์จ</div>
@@ -376,7 +420,7 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
       <!-- Quick Charge Form (7 cols) -->
-      <div class="lg:col-span-7 glass rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="lg:col-span-7 hud-panel rounded-3xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-semibold text-slate-900 dark:text-white">🔌 บันทึกรอบชาร์จไฟบ้าน</h2>
@@ -391,28 +435,28 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="chargeDate" class="block text-xs text-slate-600 dark:text-slate-300 mb-1.5">วันที่ชาร์จ</label>
-              <input id="chargeDate" type="date" required oninput="onDateOrModeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400" />
+              <input id="chargeDate" type="date" required oninput="onDateOrModeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 tabular-nums" />
             </div>
 
             <div>
               <label for="startSoc" class="block text-xs text-slate-600 dark:text-slate-300 mb-1.5">แบตเริ่มต้น (%)</label>
-              <input id="startSoc" type="number" min="0" max="100" value="25" required oninput="updateLivePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400" />
+              <input id="startSoc" type="number" min="0" max="100" value="25" required oninput="updateLivePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 tabular-nums" />
             </div>
 
             <div>
               <label for="endSoc" class="block text-xs text-slate-600 dark:text-slate-300 mb-1.5">แบตสิ้นสุด (%)</label>
-              <input id="endSoc" type="number" min="0" max="100" value="80" required oninput="updateLivePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400" />
+              <input id="endSoc" type="number" min="0" max="100" value="80" required oninput="updateLivePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 tabular-nums" />
             </div>
           </div>
 
           <!-- Quick Target & Step Buttons -->
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs text-slate-500 dark:text-slate-400 mr-1">ปุ่มลัด % สิ้นสุด:</span>
-            <button type="button" onclick="setQuickEnd(80)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-emerald-500/20 hover:text-emerald-700 dark:bg-slate-800/90 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">ไป 80%</button>
-            <button type="button" onclick="setQuickEnd(90)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-emerald-500/20 hover:text-emerald-700 dark:bg-slate-800/90 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">ไป 90%</button>
-            <button type="button" onclick="setQuickEnd(100)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-emerald-500/20 hover:text-emerald-700 dark:bg-slate-800/90 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">เต็ม 100%</button>
-            <button type="button" onclick="addQuickStep(15)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-cyan-500/20 hover:text-cyan-700 dark:bg-slate-800/90 dark:hover:bg-cyan-500/20 dark:hover:text-cyan-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">+15%</button>
-            <button type="button" onclick="addQuickStep(25)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-cyan-500/20 hover:text-cyan-700 dark:bg-slate-800/90 dark:hover:bg-cyan-500/20 dark:hover:text-cyan-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">+25%</button>
+            <button type="button" onclick="setQuickEnd(80)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-emerald-500/20 hover:text-emerald-700 dark:bg-slate-800/90 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer tabular-nums">ไป 80%</button>
+            <button type="button" onclick="setQuickEnd(90)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-emerald-500/20 hover:text-emerald-700 dark:bg-slate-800/90 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer tabular-nums">ไป 90%</button>
+            <button type="button" onclick="setQuickEnd(100)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-emerald-500/20 hover:text-emerald-700 dark:bg-slate-800/90 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer tabular-nums">เต็ม 100%</button>
+            <button type="button" onclick="addQuickStep(15)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-cyan-500/20 hover:text-cyan-700 dark:bg-slate-800/90 dark:hover:bg-cyan-500/20 dark:hover:text-cyan-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer tabular-nums">+15%</button>
+            <button type="button" onclick="addQuickStep(25)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-cyan-500/20 hover:text-cyan-700 dark:bg-slate-800/90 dark:hover:bg-cyan-500/20 dark:hover:text-cyan-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer tabular-nums">+25%</button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -449,14 +493,14 @@
                   หน่วยไฟบ้านสะสมก่อนชาร์จในเดือนนี้ (kWh)
                 </label>
                 <div class="flex items-center gap-1.5">
-                  <input id="prevMonthKwhInput" type="number" step="0.01" min="0" value="0" oninput="onManualCumulativeInput()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900/95 border border-emerald-500/40 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                  <input id="prevMonthKwhInput" type="number" step="0.01" min="0" value="0" oninput="onManualCumulativeInput()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900/95 border border-emerald-500/40 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 tabular-nums" />
                   <button type="button" onclick="resetCumulativeToAuto()" title="ดึงยอดสะสมอัตโนมัติของเดือนนี้" class="px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400 transition cursor-pointer shrink-0">
                     อัตโนมัติ
                   </button>
                 </div>
               </div>
 
-              <div class="sm:col-span-6 rounded-xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2 text-xs space-y-0.5">
+              <div class="sm:col-span-6 rounded-xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2 text-xs space-y-0.5 tabular-nums">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
                   <span>หน่วยสะสมหลังชาร์จ:</span>
                   <span id="progRangeText" class="font-semibold text-slate-800 dark:text-slate-200">0.00 → 30.61 kWh</span>
@@ -470,7 +514,7 @@
           </div>
 
           <!-- Live Calculation Preview Strip -->
-          <div class="rounded-2xl bg-slate-100/95 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="hud-tile rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center tabular-nums">
             <div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400">ชาร์จเพิ่ม</div>
               <div id="prevPct" class="text-base font-bold text-emerald-600 dark:text-emerald-300 mt-0.5">+55%</div>
@@ -498,7 +542,7 @@
       <!-- Right Column: Live Battery Level Simulator + Interactive LFP Care Tips (5 cols) -->
       <div class="lg:col-span-5 flex flex-col gap-6">
         <!-- Animated Battery Level Simulator -->
-        <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="hud-panel rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-semibold text-slate-900 dark:text-white">🔋 จำลองระดับแบตเตอรี่ LFP (J5 EV Max)</h2>
             <span id="liveHintBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
@@ -513,7 +557,7 @@
               <!-- Added Charge glowing block -->
               <div id="barAdded" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 charge-glow is-animating transition-all duration-300" style="width: 55%"></div>
               <!-- SOC Overlay Labels -->
-              <div class="absolute inset-0 flex items-center justify-between px-3.5 text-xs font-semibold text-slate-900 dark:text-white drop-shadow pointer-events-none">
+              <div class="absolute inset-0 flex items-center justify-between px-3.5 text-xs font-semibold text-slate-900 dark:text-white drop-shadow pointer-events-none tabular-nums">
                 <span id="barStartLabel" class="bg-white/75 dark:bg-slate-950/55 px-2 py-0.5 rounded-md">เริ่ม 25%</span>
                 <span id="barEndLabel" class="bg-white/75 dark:bg-slate-950/55 px-2 py-0.5 rounded-md">จบ 80%</span>
               </div>
@@ -521,13 +565,13 @@
             <div class="w-2.5 h-6 rounded-r-md bg-slate-400 dark:bg-slate-600 shrink-0"></div>
           </div>
 
-          <p id="liveCareMessage" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-100/90 dark:bg-slate-900/70 rounded-xl p-3 border border-slate-200 dark:border-slate-800/90">
+          <p id="liveCareMessage" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed hud-tile rounded-xl p-3">
             ช่วง 20%–80% เหมาะกับการใช้งานประจำวัน ช่วยลดความเครียดสะสมของเซลล์แบตเตอรี่ LFP ได้ดีครับ
           </p>
         </div>
 
         <!-- Interactive LFP Battery Care Tips Card -->
-        <div class="glass-strong rounded-3xl p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div class="hud-accent rounded-3xl p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span id="tipCategory" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
@@ -549,7 +593,7 @@
           </div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800/80 pt-3 flex items-center justify-between">
             <span>เคล็ดลับดูแลแบต LFP สำหรับ J5 EV Max</span>
-            <span id="tipIndexLabel" class="font-mono text-slate-400 dark:text-slate-500">1 / 6</span>
+            <span id="tipIndexLabel" class="font-mono text-slate-400 dark:text-slate-500 tabular-nums">1 / 6</span>
           </div>
         </div>
       </div>
@@ -558,13 +602,13 @@
     <!-- UPGRADED MONTHLY CHARTS SECTION -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Gradient Monthly Cost Bar Chart -->
-      <div class="glass rounded-3xl p-5 sm:p-6">
-        <div class="flex items-center justify-between mb-4">
+      <div class="hud-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4 gap-2">
           <div>
             <h2 class="text-base font-semibold text-slate-900 dark:text-white">📊 ค่าไฟชาร์จรายเดือน (บาท)</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">กราฟแท่งไล่เฉดสี แสดงยอดค่าไฟรวมและจำนวนครั้งต่อเดือน</p>
           </div>
-          <span id="chartCostTotalBadge" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/30">
+          <span id="chartCostTotalBadge" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/30 tabular-nums shrink-0">
             รวม ฿0.00
           </span>
         </div>
@@ -574,13 +618,13 @@
       </div>
 
       <!-- Smooth Gradient Area CO2 Chart -->
-      <div class="glass rounded-3xl p-5 sm:p-6">
-        <div class="flex items-center justify-between mb-4">
+      <div class="hud-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4 gap-2">
           <div>
             <h2 class="text-base font-semibold text-slate-900 dark:text-white">🌿 ปริมาณ CO₂ ที่ลดได้รายเดือน (kg)</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">กราฟพื้นที่โค้งนุ่มนวล เทียบเท่าจำนวนต้นไม้ที่ช่วยโลก</p>
           </div>
-          <span id="chartCo2TotalBadge" class="text-xs font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-500/15 px-3 py-1 rounded-full border border-cyan-500/30">
+          <span id="chartCo2TotalBadge" class="text-xs font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-500/15 px-3 py-1 rounded-full border border-cyan-500/30 tabular-nums shrink-0">
             รวม 0.00 kg
           </span>
         </div>
@@ -591,14 +635,14 @@
     </section>
 
     <!-- CHARGE HISTORY TABLE -->
-    <section class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+    <section class="hud-panel rounded-3xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="text-lg font-semibold text-slate-900 dark:text-white">📋 ประวัติการชาร์จไฟบ้าน (Charge_Log)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">ข้อมูลบันทึกรายครั้ง เรียงจากล่าสุดไปเก่าสุด</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <select id="monthFilter" onchange="handleMonthSelectionChange(this.value)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400">
+          <select id="monthFilter" onchange="handleMonthSelectionChange(this.value)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 tabular-nums">
             <option value="ALL">ทุกเดือน</option>
           </select>
           <button type="button" onclick="clearLocalLogs()" class="px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/30 transition cursor-pointer">
@@ -608,7 +652,7 @@
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse tabular-nums">
           <thead>
             <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
               <th class="py-3 px-3">วันที่</th>
@@ -637,7 +681,7 @@
 
   <!-- MODAL 1: BATTERY CAPACITY, LOSS, TARIFF RATES, CO2 FACTOR & DRIVE IMAGE ID -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-strong rounded-3xl max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="hud-accent rounded-3xl max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-slate-900 dark:text-white">⚙️ ตั้งค่ารถ อัตราค่าไฟ และรูปภาพ</h3>
         <button type="button" onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none cursor-pointer">&times;</button>
@@ -645,13 +689,13 @@
       <div class="space-y-3 text-xs sm:text-sm">
         <div>
           <label for="cfgCapacity" class="block text-slate-600 dark:text-slate-300 mb-1">ความจุแบตเตอรี่สุทธิ (kWh)</label>
-          <input id="cfgCapacity" type="number" step="0.1" min="1" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white" />
+          <input id="cfgCapacity" type="number" step="0.1" min="1" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white tabular-nums" />
         </div>
         <div>
           <label for="cfgLossPct" class="block text-slate-600 dark:text-slate-300 mb-1">เผื่อ Charging Loss ไฟบ้าน (%)</label>
-          <input id="cfgLossPct" type="number" step="1" min="0" max="40" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white" />
+          <input id="cfgLossPct" type="number" step="1" min="0" max="40" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white tabular-nums" />
         </div>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-3 gap-2 tabular-nums">
           <div>
             <label for="cfgFlat" class="block text-slate-600 dark:text-slate-300 mb-1 text-xs">ปกติ Flat (฿)</label>
             <input id="cfgFlat" type="number" step="0.01" min="0" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white" />
@@ -667,7 +711,7 @@
         </div>
         <div>
           <label for="cfgCo2Factor" class="block text-slate-600 dark:text-slate-300 mb-1">ตัวคูณลด CO₂ (kg CO₂ / kWh)</label>
-          <input id="cfgCo2Factor" type="number" step="0.01" min="0" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white" />
+          <input id="cfgCo2Factor" type="number" step="0.01" min="0" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white tabular-nums" />
         </div>
         <div>
           <label for="cfgDriveImgId" class="block text-slate-600 dark:text-slate-300 mb-1">Google Drive Image ID (รูปรถตกแต่ง)</label>
@@ -693,7 +737,7 @@
 
   <!-- MODAL 2: PROGRESSIVE TIERED TARIFF TABLE & EDITOR -->
   <div id="tierModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-strong rounded-3xl max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="hud-accent rounded-3xl max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-lg font-bold text-slate-900 dark:text-white">📊 ตารางเรทค่าไฟขั้นบันไดตามหน่วยสะสม</h3>
@@ -703,7 +747,7 @@
       </div>
 
       <!-- Household Base Monthly Units Offset -->
-      <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="hud-tile rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <label for="cfgBaseHomeKwh" class="block text-xs font-semibold text-slate-800 dark:text-slate-200">
             หน่วยไฟบ้านพื้นฐานต่อเดือน (ไม่รวมรถ EV)
@@ -711,13 +755,13 @@
           <p class="text-[11px] text-slate-500 dark:text-slate-400">บวกเพิ่มให้อัตโนมัติเมื่อเลือกโหมดขั้นบันได (เช่น บ้านใช้ปกติ 250 หน่วย/เดือน)</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <input id="cfgBaseHomeKwh" type="number" step="1" min="0" class="w-24 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-right text-slate-900 dark:text-white" />
+          <input id="cfgBaseHomeKwh" type="number" step="1" min="0" class="w-24 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-right text-slate-900 dark:text-white tabular-nums" />
           <span class="text-xs text-slate-500 dark:text-slate-400">kWh</span>
         </div>
       </div>
 
       <!-- Tier Table -->
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 tabular-nums">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="bg-slate-100 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
@@ -749,7 +793,7 @@
 
   <!-- MODAL 3: GOOGLE SHEET SYNC CONFIGURATION (12-COLUMN ALIGNED A-L) -->
   <div id="syncModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-strong rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="hud-accent rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-slate-900 dark:text-white">☁️ เชื่อมต่อ Google Sheet (คอลัมน์ A–L)</h3>
         <button type="button" onclick="closeModal('syncModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none cursor-pointer">&times;</button>
@@ -763,7 +807,7 @@
         <input id="cfgWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
       </div>
 
-      <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+      <div class="hud-tile rounded-2xl p-3.5 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
         <div class="font-semibold text-slate-800 dark:text-slate-100">การแมปข้อมูล 12 คอลัมน์ (A–L):</div>
         <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
           <span>A: วันที่ชาร์จ (date)</span>
@@ -892,7 +936,6 @@
       const str = String(rawVal).trim();
       if (!str) return '';
 
-      // 1. Direct YYYY-MM or YYYY-MM-DD or YYYY/MM/DD
       const isoMatch = str.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?/);
       if (isoMatch) {
         const year = isoMatch[1];
@@ -902,14 +945,12 @@
         }
       }
 
-      // 2. Numbered Thai month with year, e.g. "12 ธ.ค. 2026"
       const numberedThaiMatch = str.match(/^(0?[1-9]|1[0-2])\s+(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)\s+(\d{4})/);
       if (numberedThaiMatch) {
         const mm = String(numberedThaiMatch[1]).padStart(2, '0');
         return `${numberedThaiMatch[3]}-${mm}`;
       }
 
-      // 3. Thai abbreviated month with year, e.g. "ธ.ค. 2026" or "ธ.ค.2026"
       for (const [abbr, mm] of Object.entries(THAI_SHORT_MONTH_MAP)) {
         const escapedAbbr = abbr.replace(/\./g, '\\.');
         const thaiYrMatch = str.match(new RegExp(`${escapedAbbr}\\s*(\\d{4})`));
@@ -918,7 +959,6 @@
         }
       }
 
-      // 4. English Date / JS Date string containing month abbreviation and 4-digit year, e.g. "Tue Dec 01 2026 15:00:00 GMT+0700"
       const engMatch = str.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b.*?\b(\d{4})\b/i);
       if (engMatch) {
         const mm = ENG_MONTH_MAP[engMatch[1].slice(0, 3).toLowerCase()];
@@ -927,7 +967,6 @@
         }
       }
 
-      // 5. Fallback Date parsing
       const parsedDate = new Date(str);
       if (!Number.isNaN(parsedDate.getTime())) {
         const year = parsedDate.getFullYear();
@@ -1125,7 +1164,7 @@
       const icons = { success: '✅', error: '⚠️', info: 'ℹ️' };
 
       const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl glass-strong text-xs sm:text-sm font-medium border flex items-center gap-2 ${styles[variant] || styles.info}`;
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl hud-accent text-xs sm:text-sm font-medium border flex items-center gap-2 ${styles[variant] || styles.info}`;
       toast.innerHTML = `<span>${icons[variant] || 'ℹ️'}</span><span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
 
@@ -1286,6 +1325,17 @@
       const clampedEnd = Math.max(clampedStart, Math.min(100, e));
       const addedWidth = clampedEnd - clampedStart;
 
+      // Update Vehicle Card Live SoC Bar
+      const heroStartBar = document.getElementById('heroSocStartBar');
+      const heroGainBar = document.getElementById('heroSocGainBar');
+      const heroTelemetryText = document.getElementById('heroSocTelemetryText');
+      if (heroStartBar) heroStartBar.style.width = `${clampedStart}%`;
+      if (heroGainBar) heroGainBar.style.width = `${addedWidth}%`;
+      if (heroTelemetryText) {
+        heroTelemetryText.textContent = `${clampedStart}% → ${clampedEnd}% (+${addedWidth}% • ${m.netKwh.toFixed(2)} kWh)`;
+      }
+
+      // Update Battery Simulator Bar
       document.getElementById('barStart').style.width = `${clampedStart}%`;
       document.getElementById('barAdded').style.width = `${addedWidth}%`;
       document.getElementById('barStartLabel').textContent = `เริ่ม ${clampedStart}%`;
@@ -1557,7 +1607,7 @@
       const lossPct = Math.round(config.lossRate * 100);
       const flatRate = Number(config.rates['Flat'] ?? 4.40);
 
-      document.getElementById('batBadge').textContent = `${cap.toFixed(1)} kWh`;
+      document.getElementById('batBadge').textContent = `${cap.toFixed(1)} kWh LFP`;
       document.getElementById('kpiKwhSub').textContent = `คิดจากแบต ${cap.toFixed(1)} kWh + Loss ${lossPct}%`;
 
       // Update Hero Spec Pills
