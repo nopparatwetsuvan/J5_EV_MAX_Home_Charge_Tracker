@@ -266,12 +266,10 @@
             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
               🗓️ ยอดสรุปรายเดือน
             </span>
-            <span id="summaryScopeBadge" class="text-xs text-slate-500 dark:text-slate-400">
-              ภาพรวมทุกเดือน
-            </span>
           </div>
-          <h2 id="summaryMonthTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
-            สรุปการชาร์จ • ทุกเดือน
+          <!-- Displays ONLY the numbered Thai month abbreviation + year (e.g. "12 ธ.ค. 2026") -->
+          <h2 id="summaryMonthTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
+            12 ธ.ค. 2026
           </h2>
         </div>
 
@@ -281,7 +279,7 @@
             ◀
           </button>
           <select id="summaryMonthSwitcher" onchange="handleMonthSelectionChange(this.value)" aria-label="เลือกเดือนที่ต้องการดูยอดสรุป" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 cursor-pointer">
-            <option value="ALL">ทุกเดือน (ภาพรวม)</option>
+            <option value="2026-12">12 ธ.ค. 2026</option>
           </select>
           <button type="button" onclick="stepSummaryMonth(1)" title="เดือนถัดไป" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
             ▶
@@ -857,13 +855,104 @@
       }
     ];
 
+    const THAI_SHORT_MONTHS = [
+      'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+      'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
+    ];
+
+    const ENG_MONTH_MAP = {
+      jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+      jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+    };
+
+    const THAI_SHORT_MONTH_MAP = {
+      'ม.ค.': '01', 'ก.พ.': '02', 'มี.ค.': '03', 'เม.ย.': '04', 'พ.ค.': '05', 'มิ.ย.': '06',
+      'ก.ค.': '07', 'ส.ค.': '08', 'ก.ย.': '09', 'ต.ค.': '10', 'พ.ย.': '11', 'ธ.ค.': '12'
+    };
+
     let config = loadConfig();
     let logs = loadLogs();
     let tipIndex = 0;
     let costChartInstance = null;
     let co2ChartInstance = null;
     let manualCumulativeOverride = false;
-    let selectedMonthKey = 'ALL';
+    let selectedMonthKey = getDefaultSingleMonthKey();
+    let tableMonthFilter = 'ALL';
+
+    // --- MONTH NORMALIZATION & NUMBERED THAI MONTH FORMATTING ---
+    function getCurrentMonthKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    function normalizeMonthKey(rawVal) {
+      if (!rawVal && rawVal !== 0) return '';
+      const str = String(rawVal).trim();
+      if (!str) return '';
+
+      // 1. Direct YYYY-MM or YYYY-MM-DD or YYYY/MM/DD
+      const isoMatch = str.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?/);
+      if (isoMatch) {
+        const year = isoMatch[1];
+        const monthNum = Number(isoMatch[2]);
+        if (monthNum >= 1 && monthNum <= 12) {
+          return `${year}-${String(monthNum).padStart(2, '0')}`;
+        }
+      }
+
+      // 2. Numbered Thai month with year, e.g. "12 ธ.ค. 2026"
+      const numberedThaiMatch = str.match(/^(0?[1-9]|1[0-2])\s+(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)\s+(\d{4})/);
+      if (numberedThaiMatch) {
+        const mm = String(numberedThaiMatch[1]).padStart(2, '0');
+        return `${numberedThaiMatch[3]}-${mm}`;
+      }
+
+      // 3. Thai abbreviated month with year, e.g. "ธ.ค. 2026" or "ธ.ค.2026"
+      for (const [abbr, mm] of Object.entries(THAI_SHORT_MONTH_MAP)) {
+        const escapedAbbr = abbr.replace(/\./g, '\\.');
+        const thaiYrMatch = str.match(new RegExp(`${escapedAbbr}\\s*(\\d{4})`));
+        if (thaiYrMatch) {
+          return `${thaiYrMatch[1]}-${mm}`;
+        }
+      }
+
+      // 4. English Date / JS Date string containing month abbreviation and 4-digit year, e.g. "Tue Dec 01 2026 15:00:00 GMT+0700"
+      const engMatch = str.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b.*?\b(\d{4})\b/i);
+      if (engMatch) {
+        const mm = ENG_MONTH_MAP[engMatch[1].slice(0, 3).toLowerCase()];
+        if (mm) {
+          return `${engMatch[2]}-${mm}`;
+        }
+      }
+
+      // 5. Fallback Date parsing
+      const parsedDate = new Date(str);
+      if (!Number.isNaN(parsedDate.getTime())) {
+        const year = parsedDate.getFullYear();
+        const mm = String(parsedDate.getMonth() + 1).padStart(2, '0');
+        return `${year}-${mm}`;
+      }
+
+      return '';
+    }
+
+    function formatNumberedThaiMonth(monthKey) {
+      const normalized = normalizeMonthKey(monthKey) || getCurrentMonthKey();
+      const parts = normalized.split('-');
+      const year = parts[0];
+      const monthIdx = Number(parts[1]) - 1;
+      const monthNum = String(monthIdx + 1).padStart(2, '0');
+      const shortThai = THAI_SHORT_MONTHS[monthIdx] || THAI_SHORT_MONTHS[11];
+      return `${monthNum} ${shortThai} ${year}`;
+    }
+
+    function getDefaultSingleMonthKey() {
+      const months = getSortedMonthsDesc();
+      if (months.length > 0) return months[0];
+      return getCurrentMonthKey();
+    }
 
     // --- THEME MANAGEMENT (LIGHT / DARK MODE) ---
     function isDarkMode() {
@@ -980,12 +1069,37 @@
       }
     }
 
+    function normalizeLogRecord(row, idx = 0) {
+      const rawDate = String(row.date || '');
+      const normalizedDate = /^\d{4}-\d{2}-\d{2}/.test(rawDate.trim())
+        ? rawDate.trim().slice(0, 10)
+        : rawDate.trim();
+      const monthKey = normalizeMonthKey(row.monthKey) || normalizeMonthKey(rawDate) || getCurrentMonthKey();
+
+      return {
+        id: String(row.id || `row-${idx + 5}`),
+        rowNum: row.rowNum ? Number(row.rowNum) : null,
+        date: normalizedDate,
+        monthKey,
+        startSoc: Number(row.startSoc) || 0,
+        endSoc: Number(row.endSoc) || 0,
+        addedPct: Number(row.addedPct) || 0,
+        netKwh: Number(row.netKwh) || 0,
+        grossKwh: Number(row.grossKwh) || 0,
+        tariffMode: String(row.tariffMode || 'Flat'),
+        cost: Number(row.cost) || 0,
+        co2Saved: Number(row.co2Saved) || 0,
+        score: Number(row.score) || 85,
+        note: String(row.note || '')
+      };
+    }
+
     function loadLogs() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_LOGS);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed) ? parsed.map((r, i) => normalizeLogRecord(r, i)) : [];
       } catch (err) {
         console.error('Failed to load logs:', err);
         return [];
@@ -1067,8 +1181,9 @@
     }
 
     function getAutoMonthCumulativeKwh(monthKey) {
+      const targetMk = normalizeMonthKey(monthKey) || getCurrentMonthKey();
       const loggedSum = logs
-        .filter(l => String(l.monthKey || String(l.date || '').slice(0, 7)) === monthKey)
+        .filter(l => (normalizeMonthKey(l.monthKey) || normalizeMonthKey(l.date)) === targetMk)
         .reduce((acc, l) => acc + (Number(l.grossKwh) || 0), 0);
       const baseHome = Number(config.baseHomeKwh) || 0;
       return Number((baseHome + loggedSum).toFixed(2));
@@ -1077,7 +1192,7 @@
     function syncCumulativeInputWithDate() {
       if (manualCumulativeOverride) return;
       const dateStr = document.getElementById('chargeDate')?.value || new Date().toISOString().slice(0, 10);
-      const monthKey = dateStr.slice(0, 7);
+      const monthKey = normalizeMonthKey(dateStr) || getCurrentMonthKey();
       const inputEl = document.getElementById('prevMonthKwhInput');
       if (inputEl) {
         inputEl.value = getAutoMonthCumulativeKwh(monthKey);
@@ -1210,40 +1325,44 @@
 
     // --- MONTH SWITCHER & FILTER SYNC ---
     function getSortedMonthsDesc() {
-      return [...new Set(logs.map(l => l.monthKey).filter(Boolean))].sort().reverse();
+      const set = new Set();
+      for (const l of logs) {
+        const mk = normalizeMonthKey(l.monthKey) || normalizeMonthKey(l.date);
+        if (mk) set.add(mk);
+      }
+      return [...set].sort().reverse();
+    }
+
+    function getSummaryMonthChoices() {
+      const months = getSortedMonthsDesc();
+      if (months.length > 0) return months;
+      return [getCurrentMonthKey()];
     }
 
     function handleMonthSelectionChange(newMonthKey) {
-      selectedMonthKey = newMonthKey || 'ALL';
+      if (newMonthKey === 'ALL') {
+        tableMonthFilter = 'ALL';
+      } else {
+        const norm = normalizeMonthKey(newMonthKey);
+        if (norm) {
+          selectedMonthKey = norm;
+          tableMonthFilter = norm;
+        }
+      }
       renderAll();
     }
 
     function stepSummaryMonth(delta) {
-      const months = getSortedMonthsDesc();
-      if (!months.length) return;
-      // Order choices as: ['ALL', ...months] (newest first)
-      const choices = ['ALL', ...months];
-      const idx = choices.indexOf(selectedMonthKey);
+      const choices = getSummaryMonthChoices();
+      if (!choices.length) return;
+      const current = normalizeMonthKey(selectedMonthKey) || choices[0];
+      const idx = choices.indexOf(current);
       const nextIdx = idx === -1 ? 0 : (idx + delta + choices.length) % choices.length;
       selectedMonthKey = choices[nextIdx];
-      renderAll();
-    }
-
-    function formatMonthLabel(monthKey) {
-      if (!monthKey || monthKey === 'ALL') return 'ทุกเดือน (ภาพรวม)';
-      const parts = String(monthKey).split('-');
-      if (parts.length !== 2) return monthKey;
-      const year = Number(parts[0]);
-      const monthNum = String(parts[1]).padStart(2, '0');
-      const monthIdx = Number(parts[1]) - 1;
-      const thaiShortMonths = [
-        'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
-        'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
-      ];
-      if (monthIdx >= 0 && monthIdx < 12) {
-        return `${monthNum} ${thaiShortMonths[monthIdx]} ${year}`;
+      if (tableMonthFilter !== 'ALL') {
+        tableMonthFilter = selectedMonthKey;
       }
-      return monthKey;
+      renderAll();
     }
 
     // --- GOOGLE SHEET SYNC (12-COLUMN ALIGNED A-L) ---
@@ -1261,23 +1380,12 @@
         if (!data || data.ok === false || !Array.isArray(data.logs)) {
           throw new Error(data.error || 'รูปแบบข้อมูลไม่ถูกต้อง');
         }
-        logs = data.logs.map((row, idx) => ({
-          id: String(row.id || `row-${idx + 5}`),
-          rowNum: row.rowNum ? Number(row.rowNum) : null,
-          date: String(row.date || '').slice(0, 10),
-          monthKey: String(row.monthKey || String(row.date || '').slice(0, 7)),
-          startSoc: Number(row.startSoc) || 0,
-          endSoc: Number(row.endSoc) || 0,
-          addedPct: Number(row.addedPct) || 0,
-          netKwh: Number(row.netKwh) || 0,
-          grossKwh: Number(row.grossKwh) || 0,
-          tariffMode: String(row.tariffMode || 'Flat'),
-          cost: Number(row.cost) || 0,
-          co2Saved: Number(row.co2Saved) || 0,
-          score: Number(row.score) || 85,
-          note: String(row.note || '')
-        }));
+        logs = data.logs.map((row, idx) => normalizeLogRecord(row, idx));
         saveLogsToStorage();
+        selectedMonthKey = getDefaultSingleMonthKey();
+        if (tableMonthFilter !== 'ALL') {
+          tableMonthFilter = selectedMonthKey;
+        }
         syncCumulativeInputWithDate();
         updateLivePreview();
         renderAll();
@@ -1332,11 +1440,12 @@
         ? `[สะสม ${m.beforeKwh.toFixed(0)}→${m.afterKwh.toFixed(0)} หน่วย @฿${m.effectiveRate.toFixed(2)}]`
         : '';
       const finalNote = [tierTag, rawNote].filter(Boolean).join(' ');
+      const monthKey = normalizeMonthKey(dateStr) || getCurrentMonthKey();
 
       const entry = {
         id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `chg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         date: dateStr,
-        monthKey: dateStr.slice(0, 7),
+        monthKey,
         startSoc,
         endSoc,
         addedPct: m.addedPct,
@@ -1351,6 +1460,10 @@
 
       logs.unshift(entry);
       saveLogsToStorage();
+      selectedMonthKey = monthKey;
+      if (tableMonthFilter !== 'ALL') {
+        tableMonthFilter = monthKey;
+      }
       document.getElementById('chargeNote').value = '';
       manualCumulativeOverride = false;
       syncCumulativeInputWithDate();
@@ -1368,6 +1481,10 @@
       const target = logs.find(item => String(item.id) === String(id));
       logs = logs.filter(item => String(item.id) !== String(id));
       saveLogsToStorage();
+      selectedMonthKey = getDefaultSingleMonthKey();
+      if (tableMonthFilter !== 'ALL') {
+        tableMonthFilter = selectedMonthKey;
+      }
       syncCumulativeInputWithDate();
       updateLivePreview();
       renderAll();
@@ -1383,7 +1500,8 @@
         return;
       }
       logs = [];
-      selectedMonthKey = 'ALL';
+      selectedMonthKey = getDefaultSingleMonthKey();
+      tableMonthFilter = 'ALL';
       saveLogsToStorage();
       syncCumulativeInputWithDate();
       updateLivePreview();
@@ -1404,7 +1522,7 @@
         return {
           id: `sample-${Date.now()}-${idx}`,
           date: s.date,
-          monthKey: s.date.slice(0, 7),
+          monthKey: normalizeMonthKey(s.date) || getCurrentMonthKey(),
           startSoc: s.startSoc,
           endSoc: s.endSoc,
           addedPct: m.addedPct,
@@ -1419,6 +1537,7 @@
       });
       logs = [...added, ...logs];
       saveLogsToStorage();
+      selectedMonthKey = getDefaultSingleMonthKey();
       syncCumulativeInputWithDate();
       updateLivePreview();
       renderAll();
@@ -1449,53 +1568,48 @@
       document.getElementById('heroSpec80').textContent = `~฿${est60.toFixed(2)}`;
       document.getElementById('heroSpecFull').textContent = `~฿${est100.toFixed(2)}`;
 
-      // Sync month options across both Monthly Summary Switcher and Table Month Filter
-      const uniqueMonths = getSortedMonthsDesc();
-      if (selectedMonthKey !== 'ALL' && !uniqueMonths.includes(selectedMonthKey)) {
-        selectedMonthKey = 'ALL';
-      }
+      // Ensure selectedMonthKey always points to a single valid numbered Thai month
+      const summaryChoices = getSummaryMonthChoices();
+      const activeSummaryMonth = summaryChoices.includes(selectedMonthKey)
+        ? selectedMonthKey
+        : summaryChoices[0];
+      selectedMonthKey = activeSummaryMonth;
 
-      const monthOptionsHtml = `<option value="ALL">ทุกเดือน (ภาพรวม)</option>` +
-        uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
+      const formattedMonthOnly = formatNumberedThaiMonth(activeSummaryMonth);
 
+      // Update Monthly Summary Switcher (only numbered Thai month abbreviations, e.g. "12 ธ.ค. 2026")
       const summarySwitcher = document.getElementById('summaryMonthSwitcher');
-      const monthFilter = document.getElementById('monthFilter');
       if (summarySwitcher) {
-        summarySwitcher.innerHTML = monthOptionsHtml;
-        summarySwitcher.value = selectedMonthKey;
-      }
-      if (monthFilter) {
-        monthFilter.innerHTML = `<option value="ALL">ทุกเดือน</option>` +
-          uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
-        monthFilter.value = selectedMonthKey;
+        summarySwitcher.innerHTML = summaryChoices
+          .map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatNumberedThaiMonth(m))}</option>`)
+          .join('');
+        summarySwitcher.value = activeSummaryMonth;
       }
 
-      const scopedLogs = selectedMonthKey === 'ALL'
-        ? logs
-        : logs.filter(l => l.monthKey === selectedMonthKey);
+      // Update Monthly Summary Title (only the numbered Thai month abbreviation + year)
+      document.getElementById('summaryMonthTitle').textContent = formattedMonthOnly;
 
-      // Update Dedicated Monthly Summary Card
-      const sumCost = scopedLogs.reduce((acc, l) => acc + (Number(l.cost) || 0), 0);
-      const sumGross = scopedLogs.reduce((acc, l) => acc + (Number(l.grossKwh) || 0), 0);
-      const sumNet = scopedLogs.reduce((acc, l) => acc + (Number(l.netKwh) || 0), 0);
-      const sumCo2 = scopedLogs.reduce((acc, l) => acc + (Number(l.co2Saved) || 0), 0);
-      const sumPct = scopedLogs.reduce((acc, l) => acc + (Number(l.addedPct) || 0), 0);
+      // Filter logs for the selected single month
+      const monthlyLogs = logs.filter(l => {
+        const mk = normalizeMonthKey(l.monthKey) || normalizeMonthKey(l.date);
+        return mk === activeSummaryMonth;
+      });
+
+      const sumCost = monthlyLogs.reduce((acc, l) => acc + (Number(l.cost) || 0), 0);
+      const sumGross = monthlyLogs.reduce((acc, l) => acc + (Number(l.grossKwh) || 0), 0);
+      const sumNet = monthlyLogs.reduce((acc, l) => acc + (Number(l.netKwh) || 0), 0);
+      const sumCo2 = monthlyLogs.reduce((acc, l) => acc + (Number(l.co2Saved) || 0), 0);
+      const sumPct = monthlyLogs.reduce((acc, l) => acc + (Number(l.addedPct) || 0), 0);
       const sumAvgRate = sumGross > 0 ? sumCost / sumGross : 0;
-      const sumAvgScore = scopedLogs.length
-        ? (scopedLogs.reduce((acc, l) => acc + (Number(l.score) || 0), 0) / scopedLogs.length).toFixed(1)
+      const sumAvgScore = monthlyLogs.length
+        ? (monthlyLogs.reduce((acc, l) => acc + (Number(l.score) || 0), 0) / monthlyLogs.length).toFixed(1)
         : null;
 
-      document.getElementById('summaryScopeBadge').textContent = selectedMonthKey === 'ALL'
-        ? 'แสดงยอดรวมทุกเดือนที่มีข้อมูล'
-        : `เดือน ${formatMonthLabel(selectedMonthKey)}`;
-      document.getElementById('summaryMonthTitle').textContent = selectedMonthKey === 'ALL'
-        ? 'สรุปการชาร์จ • ทุกเดือน (ภาพรวม)'
-        : `สรุปการชาร์จ • ${formatMonthLabel(selectedMonthKey)}`;
       document.getElementById('sumCost').textContent = `฿${sumCost.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('sumAvgRate').textContent = `เฉลี่ย ฿${sumAvgRate.toFixed(2)} / หน่วย`;
       document.getElementById('sumGrossKwh').textContent = `${sumGross.toFixed(2)} kWh`;
       document.getElementById('sumNetKwh').textContent = `ไฟเข้าแบตสุทธิ ${sumNet.toFixed(2)} kWh`;
-      document.getElementById('sumCount').textContent = `${scopedLogs.length} ครั้ง`;
+      document.getElementById('sumCount').textContent = `${monthlyLogs.length} ครั้ง`;
       document.getElementById('sumAddedPct').textContent = `เปอร์เซ็นต์ชาร์จรวม +${sumPct}%`;
       document.getElementById('sumCo2').textContent = `${sumCo2.toFixed(2)} kg`;
       document.getElementById('sumScore').textContent = sumAvgScore !== null
@@ -1527,9 +1641,22 @@
         document.getElementById('kpiScoreSub').textContent = 'ยังไม่มีข้อมูลการชาร์จ';
       }
 
-      // Render History Table using scopedLogs
+      // Table Month Filter Options
+      const uniqueMonths = getSortedMonthsDesc();
+      const monthFilter = document.getElementById('monthFilter');
+      if (monthFilter) {
+        monthFilter.innerHTML = `<option value="ALL">ทุกเดือน</option>` +
+          uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatNumberedThaiMonth(m))}</option>`).join('');
+        monthFilter.value = tableMonthFilter === 'ALL' || uniqueMonths.includes(tableMonthFilter) ? tableMonthFilter : 'ALL';
+      }
+
+      const tableLogs = tableMonthFilter === 'ALL'
+        ? logs
+        : logs.filter(l => (normalizeMonthKey(l.monthKey) || normalizeMonthKey(l.date)) === tableMonthFilter);
+
+      // Render History Table
       const tbody = document.getElementById('logTableBody');
-      if (!scopedLogs.length) {
+      if (!tableLogs.length) {
         tbody.innerHTML = `
           <tr>
             <td colspan="10" class="py-10 text-center text-slate-500 dark:text-slate-400">
@@ -1537,7 +1664,7 @@
             </td>
           </tr>`;
       } else {
-        const sorted = [...scopedLogs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        const sorted = [...tableLogs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
         tbody.innerHTML = sorted.map(item => `
           <tr class="hover:bg-slate-100/80 dark:hover:bg-slate-800/40 transition">
             <td class="py-3 px-3 font-medium text-slate-900 dark:text-white whitespace-nowrap">${escapeHtml(String(item.date))}</td>
@@ -1573,7 +1700,7 @@
     function renderCharts() {
       const monthMap = {};
       for (const item of logs) {
-        const mk = item.monthKey || 'ไม่ระบุเดือน';
+        const mk = normalizeMonthKey(item.monthKey) || normalizeMonthKey(item.date) || 'ไม่ระบุเดือน';
         if (!monthMap[mk]) monthMap[mk] = { cost: 0, co2: 0, count: 0 };
         monthMap[mk].cost += Number(item.cost) || 0;
         monthMap[mk].co2 += Number(item.co2Saved) || 0;
@@ -1581,7 +1708,7 @@
       }
 
       const labels = Object.keys(monthMap).sort();
-      const displayLabels = labels.length ? labels : ['ยังไม่มีข้อมูล'];
+      const displayLabels = labels.length ? labels.map(m => formatNumberedThaiMonth(m)) : ['ยังไม่มีข้อมูล'];
       const costValues = labels.length ? labels.map(m => Number(monthMap[m].cost.toFixed(2))) : [0];
       const co2Values = labels.length ? labels.map(m => Number(monthMap[m].co2.toFixed(2))) : [0];
       const sessionCounts = labels.length ? labels.map(m => monthMap[m].count) : [0];
@@ -1945,6 +2072,7 @@
       applyHeroImage();
       document.getElementById('chargeDate').value = new Date().toISOString().slice(0, 10);
       document.getElementById('tariffMode').value = config.defaultTariff || 'Flat';
+      selectedMonthKey = getDefaultSingleMonthKey();
       syncCumulativeInputWithDate();
       renderTip();
       updateLivePreview();
