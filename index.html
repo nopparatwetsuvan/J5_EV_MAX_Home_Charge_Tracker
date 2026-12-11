@@ -1234,13 +1234,14 @@
       const parts = String(monthKey).split('-');
       if (parts.length !== 2) return monthKey;
       const year = Number(parts[0]);
+      const monthNum = String(parts[1]).padStart(2, '0');
       const monthIdx = Number(parts[1]) - 1;
-      const thaiMonths = [
-        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      const thaiShortMonths = [
+        'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+        'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
       ];
       if (monthIdx >= 0 && monthIdx < 12) {
-        return `${thaiMonths[monthIdx]} ${year} (${monthKey})`;
+        return `${monthNum} ${thaiShortMonths[monthIdx]} ${year}`;
       }
       return monthKey;
     }
@@ -1465,7 +1466,7 @@
       }
       if (monthFilter) {
         monthFilter.innerHTML = `<option value="ALL">ทุกเดือน</option>` +
-          uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+          uniqueMonths.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
         monthFilter.value = selectedMonthKey;
       }
 
@@ -1486,7 +1487,7 @@
 
       document.getElementById('summaryScopeBadge').textContent = selectedMonthKey === 'ALL'
         ? 'แสดงยอดรวมทุกเดือนที่มีข้อมูล'
-        : `รหัสเดือน ${selectedMonthKey}`;
+        : `เดือน ${formatMonthLabel(selectedMonthKey)}`;
       document.getElementById('summaryMonthTitle').textContent = selectedMonthKey === 'ALL'
         ? 'สรุปการชาร์จ • ทุกเดือน (ภาพรวม)'
         : `สรุปการชาร์จ • ${formatMonthLabel(selectedMonthKey)}`;
