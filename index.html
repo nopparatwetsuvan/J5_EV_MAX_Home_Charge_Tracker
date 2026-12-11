@@ -144,7 +144,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            บันทึกการชาร์จไฟบ้าน • คำนวณค่าไฟ &amp; ลด CO₂ • สรุปรายเดือน • ทริคถนอมแบต
+            บันทึกการชาร์จไฟบ้าน • คำนวณค่าไฟ &amp; ลด CO₂ • สรุปรายเดือน • ทริคถนอมแบต LFP
           </p>
         </div>
       </div>
@@ -225,7 +225,7 @@
               🚗 My EV Garage
             </span>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
-              แดชบอร์ดบันทึกการชาร์จไฟบ้าน &amp; ดูแลสุขภาพแบตเตอรี่
+              แดชบอร์ดบันทึกการชาร์จไฟบ้าน &amp; ดูแลสุขภาพแบตเตอรี่ LFP
             </h2>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
               ซิงก์ตรงกับแท็บ <code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300">Charge_Log</code> (คอลัมน์ A–L) พร้อมคำนวณค่าไฟบ้านอัตโนมัติ
@@ -293,7 +293,7 @@
 
       <div class="glass rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span>คะแนนถนอมแบตเฉลี่ย</span>
+          <span>คะแนนถนอมแบต LFP</span>
           <span class="text-base">💚</span>
         </div>
         <div id="kpiScore" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
@@ -311,7 +311,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-semibold text-slate-900 dark:text-white">🔌 บันทึกรอบชาร์จไฟบ้าน</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">กรอก % เริ่มต้นและ % สิ้นสุด ระบบคำนวณหน่วยไฟ ค่าไฟ และ CO₂ ทันที</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">กรอก % เริ่มต้นและ % สิ้นสุด ระบบคำนวณหน่วยไฟ ค่าไฟ คะแนน LFP และ CO₂ ทันที</p>
           </div>
           <button type="button" onclick="seedSampleData()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
             ✨ เติมข้อมูลตัวอย่าง
@@ -426,12 +426,12 @@
         </form>
       </div>
 
-      <!-- Right Column: Live Battery Level Simulator + Interactive Care Tips (5 cols) -->
+      <!-- Right Column: Live Battery Level Simulator + Interactive LFP Care Tips (5 cols) -->
       <div class="lg:col-span-5 flex flex-col gap-6">
         <!-- Animated Battery Level Simulator -->
         <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base font-semibold text-slate-900 dark:text-white">🔋 จำลองระดับแบตเตอรี่ (J5 EV Max)</h2>
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">🔋 จำลองระดับแบตเตอรี่ LFP (J5 EV Max)</h2>
             <span id="liveHintBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
               Sweet Spot
             </span>
@@ -453,16 +453,16 @@
           </div>
 
           <p id="liveCareMessage" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-100/90 dark:bg-slate-900/70 rounded-xl p-3 border border-slate-200 dark:border-slate-800/90">
-            ช่วง 20%–80% เหมาะกับการใช้งานประจำวัน ช่วยลดความเครียดสะสมของเซลล์แบตเตอรี่ได้ดีครับ
+            ช่วง 20%–80% เหมาะกับการใช้งานประจำวัน ช่วยลดความเครียดสะสมของเซลล์แบตเตอรี่ LFP ได้ดีครับ
           </p>
         </div>
 
-        <!-- Interactive Battery Care Tips Card -->
+        <!-- Interactive LFP Battery Care Tips Card -->
         <div class="glass-strong rounded-3xl p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span id="tipCategory" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
-                💡 กฎ 20% - 80%
+                💡 แบต LFP
               </span>
               <div class="flex items-center gap-3 text-xs">
                 <button type="button" onclick="nextTip()" class="text-emerald-600 dark:text-emerald-300 hover:underline cursor-pointer">
@@ -473,13 +473,13 @@
                 </button>
               </div>
             </div>
-            <h3 id="tipTitle" class="text-base font-semibold text-slate-900 dark:text-white pt-1">ชาร์จช่วง 20% - 80% สำหรับวันใช้งานทั่วไป</h3>
+            <h3 id="tipTitle" class="text-base font-semibold text-slate-900 dark:text-white pt-1">ชาร์จเต็ม 100% ได้เป็นระยะเพื่อบาลานซ์เซลล์ LFP</h3>
             <p id="tipBody" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              ช่วยให้แบตเตอรี่ทำงานในย่านที่สบาย ลดความเครียดสะสมของเซลล์ และช่วยยืดอายุการใช้งานได้ยาวนานขึ้น
+              แบตเตอรี่ LFP ทนทานต่อการชาร์จเต็มสูงกว่า NMC แนะนำให้ชาร์จถึง 100% เป็นครั้งคราว (เช่น สัปดาห์ละ 1 ครั้ง) เพื่อให้ BMS คาลิเบรตเปอร์เซ็นต์ได้แม่นยำครับ
             </p>
           </div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800/80 pt-3 flex items-center justify-between">
-            <span>เคล็ดลับไฟบ้านสำหรับ J5 EV Max</span>
+            <span>เคล็ดลับดูแลแบต LFP สำหรับ J5 EV Max</span>
             <span id="tipIndexLabel" class="font-mono text-slate-400 dark:text-slate-500">1 / 6</span>
           </div>
         </div>
@@ -549,7 +549,7 @@
               <th class="py-3 px-3">โหมดไฟ</th>
               <th class="py-3 px-3">ค่าไฟ</th>
               <th class="py-3 px-3">ลด CO₂</th>
-              <th class="py-3 px-3">คะแนน</th>
+              <th class="py-3 px-3">คะแนน LFP</th>
               <th class="py-3 px-3">โน้ต</th>
               <th class="py-3 px-3 text-right">ลบ</th>
             </tr>
@@ -678,63 +678,38 @@
     </div>
   </div>
 
-  <!-- MODAL 3: GOOGLE SHEET SYNC (12-COLUMN ALIGNED) -->
-      logs.push({
-        id: 'row-' + rowNum,
-        rowNum,
-        date: dateStr,
-        startSoc: Number(r[1]) || 0,
-        endSoc: Number(r[2]) || 0,
-        addedPct: r[3] !== '' ? Number(r[3]) : Math.max(0, (Number(r[2]) || 0) - (Number(r[1]) || 0)),
-        netKwh: Number(r[4]) || 0,
-        grossKwh: Number(r[5]) || 0,
-        tariffMode: String(r[6] || 'Flat'),
-        cost: Number(r[7]) || 0,
-        co2Saved: Number(r[8]) || 0,
-        score: Number(r[9]) || 85,
-        monthKey: String(r[10] || dateStr.slice(0, 7)),
-        note: String(r[11] || '')
-      });
-    });
-    return jsonResponse_({ ok: true, logs });
-  } catch (err) {
-    return jsonResponse_({ ok: false, error: err.message });
-  }
-}
+  <!-- MODAL 3: GOOGLE SHEET SYNC CONFIGURATION (12-COLUMN ALIGNED A-L) -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-strong rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">☁️ เชื่อมต่อ Google Sheet (คอลัมน์ A–L)</h3>
+        <button type="button" onclick="closeModal('syncModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+      </div>
 
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  try {
-    lock.waitLock(10000);
-    const sheet = getTargetSheet_();
-    const body = e &amp;&amp; e.postData &amp;&amp; e.postData.contents ? JSON.parse(e.postData.contents) : {};
-    if (body.action === 'delete' &amp;&amp; body.rowNum &amp;&amp; Number(body.rowNum) &gt;= 5) {
-      sheet.getRange(Number(body.rowNum), 1, 1, 12).clearContent();
-      return jsonResponse_({ ok: true, deleted: true });
-    }
-    const targetRow = findFirstEmptyLogRow_(sheet);
-    const dateVal = body.date ? new Date(body.date + 'T00:00:00') : new Date();
-    sheet.getRange(targetRow, 1, 1, 12).setValues([[
-      dateVal,
-      Number(body.startSoc) || 0,
-      Number(body.endSoc) || 0,
-      Number(body.addedPct) || 0,
-      Number(body.netKwh) || 0,
-      Number(body.grossKwh) || 0,
-      String(body.tariffMode || 'Flat'),
-      Number(body.cost) || 0,
-      Number(body.co2Saved) || 0,
-      Number(body.score) || 85,
-      String(body.monthKey || String(body.date || '').slice(0, 7)),
-      String(body.note || '')
-    ]]);
-    return jsonResponse_({ ok: true, rowNum: targetRow });
-  } catch (err) {
-    return jsonResponse_({ ok: false, error: err.message });
-  } finally {
-    lock.releaseLock();
-  }
-}</pre>
+      <div class="space-y-2 text-xs">
+        <div class="text-slate-500 dark:text-slate-400">
+          Google Sheet ID: <code class="text-emerald-700 dark:text-emerald-300 select-all">1QISYTMlOtz7o5gJ9_zHw-MizBYKtHTnyIWdwrSUc59E</code> • แท็บ <code class="text-cyan-700 dark:text-cyan-300">Charge_Log</code>
+        </div>
+        <label for="cfgWebhookUrl" class="block text-slate-600 dark:text-slate-300 font-medium pt-1">Apps Script Web App URL (/exec)</label>
+        <input id="cfgWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+      </div>
+
+      <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+        <div class="font-semibold text-slate-800 dark:text-slate-100">การแมปข้อมูล 12 คอลัมน์ (A–L):</div>
+        <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <span>A: วันที่ชาร์จ (date)</span>
+          <span>G: โหมดค่าไฟ (tariffMode)</span>
+          <span>B: แบตเริ่มต้น % (startSoc)</span>
+          <span>H: ค่าไฟรอบนี้ บาท (cost)</span>
+          <span>C: แบตสิ้นสุด % (endSoc)</span>
+          <span>I: ลด CO₂ kg (co2Saved)</span>
+          <span>D: % ที่ชาร์จเพิ่ม (addedPct)</span>
+          <span>J: คะแนนถนอมแบต LFP (score)</span>
+          <span>E: ไฟเข้าแบต kWh (netKwh)</span>
+          <span>K: รหัสเดือน YYYY-MM (monthKey)</span>
+          <span>F: ไฟรวม Loss kWh (grossKwh)</span>
+          <span>L: โน้ต / Tip LFP (note)</span>
+        </div>
       </div>
 
       <div class="flex justify-end gap-2 pt-2">
@@ -749,8 +724,8 @@ function doPost(e) {
     const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxykXU6HfsoJvUfOoJyMcV31hah00jTtpV8D6G-41tNDaGeCdZtzC1PkQoBR61zHwrI/exec';
     const DEFAULT_DRIVE_IMG_ID = '180tZ_Lb9Hun3yfpwZZu-FcHdHI_nD7m1';
 
-    const STORAGE_KEY_LOGS = 'j5_ev_max_charge_logs_v4';
-    const STORAGE_KEY_CFG = 'j5_ev_max_charge_cfg_v4';
+    const STORAGE_KEY_LOGS = 'j5_ev_max_charge_logs_v5';
+    const STORAGE_KEY_CFG = 'j5_ev_max_charge_cfg_v5';
     const STORAGE_KEY_THEME = 'j5_ev_max_theme_v1';
 
     const DEFAULT_PROGRESSIVE_TIERS = [
@@ -780,19 +755,19 @@ function doPost(e) {
 
     const BATTERY_TIPS = [
       {
-        cat: '💡 กฎ 20% - 80%',
-        title: 'ชาร์จช่วง 20% - 80% สำหรับวันใช้งานทั่วไป',
-        body: 'ช่วยให้แบตเตอรี่ทำงานในย่านที่สบาย ลดความเครียดสะสมของเซลล์ และช่วยยืดอายุการใช้งานได้ยาวนานขึ้น'
+        cat: '💡 แบต LFP',
+        title: 'ชาร์จเต็ม 100% ได้เป็นระยะเพื่อบาลานซ์เซลล์ LFP',
+        body: 'แบตเตอรี่ LFP ทนทานต่อการชาร์จเต็มสูงกว่า NMC แนะนำให้ชาร์จถึง 100% เป็นครั้งคราว (เช่น สัปดาห์ละ 1 ครั้ง) เพื่อให้ BMS คาลิเบรตเปอร์เซ็นต์ได้แม่นยำครับ'
+      },
+      {
+        cat: '⚡ ช่วงชาร์จประจำวัน',
+        title: 'ใช้งานทั่วไปชาร์จช่วง 20% - 80% หรือ 90% สะดวกและถนอมแบต',
+        body: 'ช่วยให้การทำงานของระบบจัดการแบตเตอรี่เป็นไปอย่างราบรื่น และลดความร้อนสะสมระหว่างชาร์จไฟบ้านในแต่ละวัน'
       },
       {
         cat: '📈 เรทขั้นบันได',
-        title: 'เข้าใจค่าไฟตามหน่วยสะสมรายเดือน',
-        body: 'เมื่อยอดใช้ไฟบ้านรวมทั้งเดือนขยับจาก 100 → 500+ หน่วย ค่าไฟส่วนเพิ่มต่อหน่วยจะขยับจาก ~3.37 บาท ไปสู่ ~4.84 บาท/หน่วย'
-      },
-      {
-        cat: '🏠 เรทไฟบ้าน',
-        title: 'คำนวณค่าไฟบ้านตามเรทปกติ / เหมาจ่ายแม่นยำ',
-        body: 'สำหรับบ้านที่ใช้มิเตอร์ปกติ สามารถปรับตัวเลขค่าไฟต่อหน่วย (รวมค่า Ft และ VAT) ในปุ่มตั้งค่าให้ตรงกับบิลจริงได้เลย'
+        title: 'คำนวณค่าไฟตามหน่วยสะสมรายเดือน',
+        body: 'เมื่อยอดใช้ไฟบ้านรวมทั้งเดือนขยับจาก 100 → 800 หน่วย ค่าไฟส่วนเพิ่มต่อหน่วยจะขยับจาก ~3.37 บาท ไปสู่ ~4.84 บาท/หน่วย'
       },
       {
         cat: '🌡️ อุณหภูมิแบต',
@@ -802,7 +777,7 @@ function doPost(e) {
       {
         cat: '🅿️ การจอดทิ้งไว้นาน',
         title: 'ไม่อยู่บ้านหลายวัน ควรเหลือแบตประมาณ 50% - 60%',
-        body: 'หลีกเลี่ยงการจอดรถทิ้งไว้นานๆ ในขณะที่แบตเตอรี่ต่ำมากหรือเต็ม 100% เพื่อรักษาสุขภาพแบตเตอรี่'
+        body: 'หลีกเลี่ยงการจอดรถทิ้งไว้นานๆ ในขณะที่แบตเตอรี่ต่ำมาก เพื่อรักษาสุขภาพแบตเตอรี่และระบบแรงดันต่ำ'
       },
       {
         cat: '🔌 ความปลอดภัย',
@@ -826,7 +801,11 @@ function doPost(e) {
     function applyTheme(theme) {
       const dark = theme !== 'light';
       document.documentElement.classList.toggle('dark', dark);
-      localStorage.setItem(STORAGE_KEY_THEME, dark ? 'dark' : 'light');
+      try {
+        localStorage.setItem(STORAGE_KEY_THEME, dark ? 'dark' : 'light');
+      } catch (err) {
+        console.error('Failed to persist theme:', err);
+      }
 
       const icon = document.getElementById('themeIcon');
       const label = document.getElementById('themeLabel');
@@ -842,7 +821,12 @@ function doPost(e) {
     }
 
     function initTheme() {
-      const saved = localStorage.getItem(STORAGE_KEY_THEME);
+      let saved = null;
+      try {
+        saved = localStorage.getItem(STORAGE_KEY_THEME);
+      } catch (err) {
+        console.error('Failed to read theme:', err);
+      }
       applyTheme(saved || 'dark');
     }
 
@@ -854,7 +838,10 @@ function doPost(e) {
       if (!img) return;
       img.dataset.attempt = '0';
       img.classList.remove('hidden');
-      if (fallback) fallback.classList.add('hidden');
+      if (fallback) {
+        fallback.classList.add('hidden');
+        fallback.classList.remove('flex');
+      }
       img.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1200`;
     }
 
@@ -967,6 +954,7 @@ function doPost(e) {
     function setSyncBadge(status, labelText) {
       const dot = document.getElementById('syncDot');
       const label = document.getElementById('syncStatusText');
+      if (!dot || !label) return;
       label.textContent = labelText;
       if (status === 'ok') {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
@@ -1066,10 +1054,11 @@ function doPost(e) {
         effectiveRate = unitRate;
       }
 
+      // LFP battery care score: less penalty for topping up than NMC, penalize deep discharge < 15%
       let penalty = 0;
-      if (s < 15) penalty += (15 - s) * 1.5;
-      if (e > 90) penalty += (e - 90) * 1.2;
-      const score = Math.round(Math.max(50, Math.min(100, 100 - penalty)));
+      if (s < 15) penalty += (15 - s) * 1.3;
+      if (e > 95) penalty += (e - 95) * 0.6;
+      const score = Math.round(Math.max(60, Math.min(100, 100 - penalty)));
 
       return { addedPct, netKwh, grossKwh, cost, effectiveRate, beforeKwh, afterKwh, co2Saved, score };
     }
@@ -1119,10 +1108,10 @@ function doPost(e) {
 
       const badge = document.getElementById('liveHintBadge');
       const msg = document.getElementById('liveCareMessage');
-      if (clampedEnd > 90) {
-        badge.textContent = 'Over 90% • เต็มสูง';
-        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
-        msg.textContent = 'ชาร์จสูงกว่า 90% เหมาะกับวันที่ต้องเดินทางไกล — แนะนำให้ออกเดินทางใช้งานต่อเลย ไม่ควรจอดแช่แบตเต็มไว้นานครับ';
+      if (clampedEnd === 100) {
+        badge.textContent = '100% LFP Balance';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30';
+        msg.textContent = 'ชาร์จเต็ม 100% เหมาะกับการบาลานซ์เซลล์ LFP เป็นระยะ และควรออกเดินทางใช้งานต่อตามปกติครับ';
       } else if (clampedStart < 15) {
         badge.textContent = 'Low Battery • แบตต่ำ';
         badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30';
@@ -1130,7 +1119,7 @@ function doPost(e) {
       } else {
         badge.textContent = 'Sweet Spot';
         badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
-        msg.textContent = 'ช่วง 20%–80% เหมาะกับการใช้งานประจำวัน ช่วยลดความเครียดสะสมของเซลล์แบตเตอรี่ได้ดีครับ';
+        msg.textContent = 'ช่วง 20%–80% เหมาะกับการใช้งานประจำวัน ช่วยลดความเครียดสะสมของเซลล์แบตเตอรี่ LFP ได้ดีครับ';
       }
     }
 
@@ -1149,7 +1138,7 @@ function doPost(e) {
       updateLivePreview();
     }
 
-    // --- GOOGLE SHEET SYNC (12-COLUMN ALIGNED) ---
+    // --- GOOGLE SHEET SYNC (12-COLUMN ALIGNED A-L) ---
     async function pullFromSheet(notify = false) {
       if (!config.webhookUrl) {
         setSyncBadge('local', 'Local Only');
@@ -1298,7 +1287,7 @@ function doPost(e) {
         { date: '2026-10-12', startSoc: 30, endSoc: 80, tariffMode: 'Flat', prevKwh: 0, note: 'ชาร์จไฟบ้านเรทปกติ' },
         { date: '2026-10-25', startSoc: 22, endSoc: 85, tariffMode: 'Progressive', prevKwh: 180, note: 'คิดตามหน่วยสะสม 180→215' },
         { date: '2026-11-08', startSoc: 28, endSoc: 80, tariffMode: 'Progressive', prevKwh: 320, note: 'คิดตามหน่วยสะสม 320→351' },
-        { date: '2026-11-22', startSoc: 25, endSoc: 90, tariffMode: 'Off-Peak', prevKwh: 0, note: 'เตรียมตัวเดินทางไกล' }
+        { date: '2026-11-22', startSoc: 25, endSoc: 100, tariffMode: 'Off-Peak', prevKwh: 0, note: 'บาลานซ์เซลล์ LFP เต็ม 100%' }
       ];
       const added = samples.map((s, idx) => {
         const m = calcMetrics(s.startSoc, s.endSoc, s.tariffMode, s.prevKwh);
@@ -1379,7 +1368,7 @@ function doPost(e) {
 
       if (avgScore !== null) {
         document.getElementById('kpiScore').innerHTML = `${avgScore} <span class="text-sm font-normal text-slate-500 dark:text-slate-400">/ 100</span>`;
-        document.getElementById('kpiScoreSub').textContent = Number(avgScore) >= 85 ? 'ดูแลแบตยอดเยี่ยมมาก' : 'มีโอกาสปรับช่วงชาร์จเพิ่มได้';
+        document.getElementById('kpiScoreSub').textContent = Number(avgScore) >= 85 ? 'ดูแลแบต LFP ยอดเยี่ยมมาก' : 'มีโอกาสปรับช่วงชาร์จเพิ่มได้';
       } else {
         document.getElementById('kpiScore').innerHTML = `- <span class="text-sm font-normal text-slate-500 dark:text-slate-400">/ 100</span>`;
         document.getElementById('kpiScoreSub').textContent = 'ยังไม่มีข้อมูลการชาร์จ';
@@ -1596,7 +1585,7 @@ function doPost(e) {
       });
     }
 
-    // --- BATTERY CARE TIPS ---
+    // --- LFP BATTERY CARE TIPS ---
     function renderTip() {
       const t = BATTERY_TIPS[tipIndex % BATTERY_TIPS.length];
       document.getElementById('tipCategory').textContent = t.cat;
@@ -1791,22 +1780,6 @@ function doPost(e) {
         setSyncBadge('local', 'Local Only');
         showToast('บันทึกโหมด Local Only เรียบร้อยแล้วครับ', 'info');
       }
-    }
-
-    function copyAppsScript() {
-      const snippet = document.getElementById('appsScriptSnippet');
-      if (!snippet) return;
-      const ta = document.createElement('textarea');
-      ta.value = snippet.textContent;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('คัดลอกโค้ด Google Apps Script แล้วครับ', 'success');
-      } catch (err) {
-        showToast('กรุณาเลือกโค้ดแล้วคัดลอกด้วยตนเอง', 'error');
-      }
-      document.body.removeChild(ta);
     }
 
     function escapeHtml(str) {
