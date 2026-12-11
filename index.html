@@ -322,7 +322,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="chargeDate" class="block text-xs text-slate-600 dark:text-slate-300 mb-1.5">วันที่ชาร์จ</label>
-              <input id="chargeDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400" />
+              <input id="chargeDate" type="date" required oninput="onDateOrModeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400" />
             </div>
 
             <div>
@@ -349,8 +349,9 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="tariffMode" class="block text-xs text-slate-600 dark:text-slate-300 mb-1.5">โหมดอัตราค่าไฟ</label>
-              <select id="tariffMode" onchange="updateLivePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400">
+              <select id="tariffMode" onchange="onDateOrModeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400">
                 <option value="Flat" selected>🏠 เรทปกติ / เหมาจ่าย</option>
+                <option value="Progressive">📈 ขั้นบันไดตามหน่วยสะสม</option>
                 <option value="Off-Peak">🌙 TOU Off-Peak (ประหยัด)</option>
                 <option value="On-Peak">☀️ TOU On-Peak</option>
               </select>
@@ -359,6 +360,43 @@
             <div>
               <label for="chargeNote" class="block text-xs text-slate-600 dark:text-slate-300 mb-1.5">โน้ตเพิ่มเติม (ไม่บังคับ)</label>
               <input id="chargeNote" type="text" maxlength="120" placeholder="เช่น ชาร์จที่บ้าน / เตรียมออกทริป" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400" />
+            </div>
+          </div>
+
+          <!-- Progressive Tiered Tariff Panel (Shown when Progressive mode is active) -->
+          <div id="progressivePanel" class="hidden rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/35 border border-emerald-500/30 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">📈 คำนวณค่าไฟขั้นบันไดตามหน่วยสะสมรายเดือน</span>
+              </div>
+              <button type="button" onclick="openModal('tierModal')" class="px-3 py-1 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-800 dark:text-emerald-200 border border-emerald-500/40 transition cursor-pointer">
+                📊 ดูตารางเรทขั้นบันได
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-6">
+                <label for="prevMonthKwhInput" class="block text-[11px] text-slate-600 dark:text-slate-300 mb-1">
+                  หน่วยไฟบ้านสะสมก่อนชาร์จในเดือนนี้ (kWh)
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <input id="prevMonthKwhInput" type="number" step="0.01" min="0" value="0" oninput="onManualCumulativeInput()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900/95 border border-emerald-500/40 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                  <button type="button" onclick="resetCumulativeToAuto()" title="ดึงยอดสะสมอัตโนมัติของเดือนนี้" class="px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400 transition cursor-pointer shrink-0">
+                    อัตโนมัติ
+                  </button>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 rounded-xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2 text-xs space-y-0.5">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                  <span>หน่วยสะสมหลังชาร์จ:</span>
+                  <span id="progRangeText" class="font-semibold text-slate-800 dark:text-slate-200">0.00 → 30.61 kWh</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                  <span>เรทส่วนเพิ่มรอบนี้ (เฉลี่ย):</span>
+                  <span id="progEffectiveRate" class="font-bold text-emerald-600 dark:text-emerald-300">฿3.37 / หน่วย</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -567,6 +605,15 @@
           <input id="cfgDriveImgId" type="text" placeholder="180tZ_Lb9Hun3yfpwZZu-FcHdHI_nD7m1" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" />
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">ตั้งค่าไฟล์ใน Google Drive เป็น "ทุกคนที่มีลิงก์ดูได้" เพื่อให้รูปขึ้นครบทุกเครื่อง</p>
         </div>
+        <div class="pt-1 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">📈 ตารางเรทค่าไฟขั้นบันได</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">กำหนดบิลรวมตามขั้นหน่วย 100 – 800 kWh</div>
+          </div>
+          <button type="button" onclick="closeModal('settingsModal'); openModal('tierModal');" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
+            📊 แก้ไขเรทขั้นบันได
+          </button>
+        </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal('settingsModal')" class="px-4 py-2 rounded-xl text-xs bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer">ยกเลิก</button>
@@ -575,72 +622,63 @@
     </div>
   </div>
 
-  <!-- MODAL 2: GOOGLE SHEET SYNC (12-COLUMN ALIGNED) -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-strong rounded-3xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+  <!-- MODAL 2: PROGRESSIVE TIERED TARIFF TABLE & EDITOR -->
+  <div id="tierModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-strong rounded-3xl max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">☁️ เชื่อมต่อ Google Sheet (ตรงช่อง A–L)</h3>
-        <button type="button" onclick="closeModal('syncModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 bg-slate-100/90 dark:bg-slate-900/75 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
         <div>
-          Google Sheet ID: <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300">1QISYTMlOtz7o5gJ9_zHw-MizBYKtHTnyIWdwrSUc59E</code>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">📊 ตารางเรทค่าไฟขั้นบันไดตามหน่วยสะสม</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">ปรับแก้ยอดบิลรวมแต่ละขั้นได้ ระบบจะคำนวณเรทส่วนเพิ่มให้อัตโนมัติ</p>
         </div>
-        <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
-          โค้ด Apps Script ด้านล่างเขียนข้อมูลลงคอลัมน์ <strong class="text-slate-800 dark:text-slate-200">A ถึง L (12 ช่อง)</strong> ของแท็บ <code class="text-emerald-700 dark:text-emerald-300">Charge_Log</code> ตรงหัวตารางเป๊ะๆ (ไม่เยื้อง)
-        </p>
+        <button type="button" onclick="closeModal('tierModal')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none cursor-pointer">&times;</button>
       </div>
 
-      <div>
-        <label for="cfgWebhookUrl" class="block text-xs text-slate-600 dark:text-slate-300 mb-1">Google Apps Script Web App URL</label>
-        <input id="cfgWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400" />
+      <!-- Household Base Monthly Units Offset -->
+      <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <label for="cfgBaseHomeKwh" class="block text-xs font-semibold text-slate-800 dark:text-slate-200">
+            หน่วยไฟบ้านพื้นฐานต่อเดือน (ไม่รวมรถ EV)
+          </label>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">บวกเพิ่มให้อัตโนมัติเมื่อเลือกโหมดขั้นบันได (เช่น บ้านใช้ปกติ 250 หน่วย/เดือน)</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <input id="cfgBaseHomeKwh" type="number" step="1" min="0" class="w-24 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-right text-slate-900 dark:text-white" />
+          <span class="text-xs text-slate-500 dark:text-slate-400">kWh</span>
+        </div>
       </div>
 
-      <div>
-        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
-          <span>โค้ด Google Apps Script (เขียนลง A:L ตรงช่อง)</span>
-          <button type="button" onclick="copyAppsScript()" class="text-cyan-600 dark:text-cyan-300 hover:underline cursor-pointer">คัดลอกโค้ด</button>
+      <!-- Tier Table -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+              <th class="py-2.5 px-3">หน่วยสะสม/เดือน</th>
+              <th class="py-2.5 px-3">บิลรวม (บาท)</th>
+              <th class="py-2.5 px-3 text-right">เฉลี่ย/หน่วย</th>
+              <th class="py-2.5 px-3 text-right">เรทช่วงนี้/หน่วย</th>
+            </tr>
+          </thead>
+          <tbody id="tierTableBody" class="divide-y divide-slate-200/80 dark:divide-slate-800/80"></tbody>
+        </table>
+      </div>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        * สูตรคำนวณรอบชาร์จ: <code class="text-emerald-700 dark:text-emerald-300">บิลรวม(หน่วยสะสมหลังชาร์จ) − บิลรวม(หน่วยสะสมก่อนชาร์จ)</code> (กรณีเกิน 800 หน่วย คิดต่อยอดที่เรทขั้นสูงสุด)
+      </p>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button type="button" onclick="resetTiersToDefault()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition cursor-pointer">
+          ↺ รีเซ็ตค่าเริ่มต้น
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeModal('tierModal')" class="px-4 py-2 rounded-xl text-xs bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer">ยกเลิก</button>
+          <button type="button" onclick="saveTiers()" class="px-4 py-2 rounded-xl text-xs bg-emerald-500 hover:bg-emerald-400 text-white dark:text-slate-950 font-semibold cursor-pointer">บันทึกตารางเรท</button>
         </div>
-        <pre id="appsScriptSnippet" class="p-3.5 rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed">const SHEET_ID = '1QISYTMlOtz7o5gJ9_zHw-MizBYKtHTnyIWdwrSUc59E';
-const SHEET_NAME = 'Charge_Log';
+      </div>
+    </div>
+  </div>
 
-function getTargetSheet_() {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
-  const sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) throw new Error('ไม่พบแท็บชื่อ ' + SHEET_NAME);
-  return sheet;
-}
-
-function jsonResponse_(payload) {
-  return ContentService
-    .createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function findFirstEmptyLogRow_(sheet) {
-  const startRow = 5;
-  const maxCheck = Math.max(sheet.getLastRow() + 1, 200);
-  const colA = sheet.getRange(startRow, 1, maxCheck - startRow + 1, 1).getValues();
-  for (let i = 0; i &lt; colA.length; i++) {
-    if (colA[i][0] === '' || colA[i][0] === null) return startRow + i;
-  }
-  return maxCheck + 1;
-}
-
-function doGet(e) {
-  try {
-    const sheet = getTargetSheet_();
-    const lastRow = sheet.getLastRow();
-    if (lastRow &lt; 5) return jsonResponse_({ ok: true, logs: [] });
-    const rows = sheet.getRange(5, 1, lastRow - 4, 12).getValues();
-    const logs = [];
-    rows.forEach((r, idx) =&gt; {
-      const rowNum = idx + 5;
-      if (!r[0] &amp;&amp; !r[1] &amp;&amp; !r[2]) return;
-      const dateStr = Object.prototype.toString.call(r[0]) === '[object Date]' &amp;&amp; !isNaN(r[0])
-        ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), 'yyyy-MM-dd')
-        : String(r[0] || '').slice(0, 10);
+  <!-- MODAL 3: GOOGLE SHEET SYNC (12-COLUMN ALIGNED) -->
       logs.push({
         id: 'row-' + rowNum,
         rowNum,
@@ -715,15 +753,26 @@ function doPost(e) {
     const STORAGE_KEY_CFG = 'j5_ev_max_charge_cfg_v4';
     const STORAGE_KEY_THEME = 'j5_ev_max_theme_v1';
 
+    const DEFAULT_PROGRESSIVE_TIERS = [
+      { units: 100, bill: 337 },
+      { units: 200, bill: 703 },
+      { units: 300, bill: 1165 },
+      { units: 400, bill: 1628 },
+      { units: 500, bill: 2111 },
+      { units: 800, bill: 3563 }
+    ];
+
     const DEFAULT_CFG = {
       capacityKwh: 50.6,
       lossRate: 0.10,
       defaultTariff: 'Flat',
+      baseHomeKwh: 0,
       rates: {
         'Flat': 4.40,
         'Off-Peak': 2.95,
         'On-Peak': 6.20
       },
+      progressiveTiers: DEFAULT_PROGRESSIVE_TIERS.map(t => ({ ...t })),
       co2Factor: 0.32,
       driveImgId: DEFAULT_DRIVE_IMG_ID,
       webhookUrl: DEFAULT_WEBHOOK_URL
@@ -734,6 +783,11 @@ function doPost(e) {
         cat: '💡 กฎ 20% - 80%',
         title: 'ชาร์จช่วง 20% - 80% สำหรับวันใช้งานทั่วไป',
         body: 'ช่วยให้แบตเตอรี่ทำงานในย่านที่สบาย ลดความเครียดสะสมของเซลล์ และช่วยยืดอายุการใช้งานได้ยาวนานขึ้น'
+      },
+      {
+        cat: '📈 เรทขั้นบันได',
+        title: 'เข้าใจค่าไฟตามหน่วยสะสมรายเดือน',
+        body: 'เมื่อยอดใช้ไฟบ้านรวมทั้งเดือนขยับจาก 100 → 500+ หน่วย ค่าไฟส่วนเพิ่มต่อหน่วยจะขยับจาก ~3.37 บาท ไปสู่ ~4.84 บาท/หน่วย'
       },
       {
         cat: '🏠 เรทไฟบ้าน',
@@ -754,11 +808,6 @@ function doPost(e) {
         cat: '🔌 ความปลอดภัย',
         title: 'คลายสายชาร์จออกจากม้วนให้สุดก่อนใช้งาน',
         body: 'การคลี่สายชาร์จให้สุดช่วยระบายความร้อนและลดความเสี่ยงเรื่องความร้อนสะสมระหว่างชาร์จไฟบ้าน'
-      },
-      {
-        cat: '⚡ เผื่อ Charging Loss',
-        title: 'คำนึงถึง Loss ไฟบ้านราว 8%–12% เสมอ',
-        body: 'ไฟที่ออกจากมิเตอร์บ้านจะมากกว่าไฟที่เข้าแบตเตอรี่จริงเล็กน้อย การตั้ง Loss เผื่อไว้ช่วยให้คำนวณค่าไฟได้แม่นยำขึ้น'
       }
     ];
 
@@ -767,6 +816,7 @@ function doPost(e) {
     let tipIndex = 0;
     let costChartInstance = null;
     let co2ChartInstance = null;
+    let manualCumulativeOverride = false;
 
     // --- THEME MANAGEMENT (LIGHT / DARK MODE) ---
     function isDarkMode() {
@@ -830,7 +880,9 @@ function doPost(e) {
         capacityKwh: DEFAULT_CFG.capacityKwh,
         lossRate: DEFAULT_CFG.lossRate,
         defaultTariff: DEFAULT_CFG.defaultTariff,
+        baseHomeKwh: DEFAULT_CFG.baseHomeKwh,
         rates: { ...DEFAULT_CFG.rates },
+        progressiveTiers: DEFAULT_PROGRESSIVE_TIERS.map(t => ({ ...t })),
         co2Factor: DEFAULT_CFG.co2Factor,
         driveImgId: DEFAULT_CFG.driveImgId,
         webhookUrl: DEFAULT_CFG.webhookUrl
@@ -842,10 +894,18 @@ function doPost(e) {
         const raw = localStorage.getItem(STORAGE_KEY_CFG);
         if (!raw) return cloneDefaultCfg();
         const parsed = JSON.parse(raw);
+        const tiers = Array.isArray(parsed.progressiveTiers) && parsed.progressiveTiers.length === DEFAULT_PROGRESSIVE_TIERS.length
+          ? parsed.progressiveTiers.map((t, i) => ({
+              units: DEFAULT_PROGRESSIVE_TIERS[i].units,
+              bill: Number(t.bill) >= 0 ? Number(t.bill) : DEFAULT_PROGRESSIVE_TIERS[i].bill
+            }))
+          : DEFAULT_PROGRESSIVE_TIERS.map(t => ({ ...t }));
         return {
           ...cloneDefaultCfg(),
           ...parsed,
-          rates: { ...DEFAULT_CFG.rates, ...(parsed.rates || {}) }
+          baseHomeKwh: Number(parsed.baseHomeKwh) >= 0 ? Number(parsed.baseHomeKwh) : 0,
+          rates: { ...DEFAULT_CFG.rates, ...(parsed.rates || {}) },
+          progressiveTiers: tiers
         };
       } catch (err) {
         console.error('Failed to load config:', err);
@@ -919,37 +979,129 @@ function doPost(e) {
       }
     }
 
-    function calcMetrics(startSoc, endSoc, tariffMode) {
+    // --- PROGRESSIVE TIERED BILL INTERPOLATION ---
+    function computeProgressiveTotalBill(totalUnits) {
+      const u = Math.max(0, Number(totalUnits) || 0);
+      if (u === 0) return 0;
+      const tiers = config.progressiveTiers || DEFAULT_PROGRESSIVE_TIERS;
+      let prevUnits = 0;
+      let prevBill = 0;
+
+      for (let i = 0; i < tiers.length; i++) {
+        const tierUnits = Number(tiers[i].units);
+        const tierBill = Number(tiers[i].bill);
+        if (u <= tierUnits) {
+          const span = tierUnits - prevUnits;
+          const rate = span > 0 ? (tierBill - prevBill) / span : 0;
+          return prevBill + (u - prevUnits) * rate;
+        }
+        prevUnits = tierUnits;
+        prevBill = tierBill;
+      }
+
+      // Beyond top tier (800 kWh): extrapolate using top tier marginal rate
+      const last = tiers[tiers.length - 1];
+      const beforeLast = tiers[tiers.length - 2] || { units: 0, bill: 0 };
+      const topSpan = Number(last.units) - Number(beforeLast.units);
+      const topMarginalRate = topSpan > 0 ? (Number(last.bill) - Number(beforeLast.bill)) / topSpan : 4.84;
+      return Number(last.bill) + (u - Number(last.units)) * topMarginalRate;
+    }
+
+    function getAutoMonthCumulativeKwh(monthKey) {
+      const loggedSum = logs
+        .filter(l => String(l.monthKey || String(l.date || '').slice(0, 7)) === monthKey)
+        .reduce((acc, l) => acc + (Number(l.grossKwh) || 0), 0);
+      const baseHome = Number(config.baseHomeKwh) || 0;
+      return Number((baseHome + loggedSum).toFixed(2));
+    }
+
+    function syncCumulativeInputWithDate() {
+      if (manualCumulativeOverride) return;
+      const dateStr = document.getElementById('chargeDate')?.value || new Date().toISOString().slice(0, 10);
+      const monthKey = dateStr.slice(0, 7);
+      const inputEl = document.getElementById('prevMonthKwhInput');
+      if (inputEl) {
+        inputEl.value = getAutoMonthCumulativeKwh(monthKey);
+      }
+    }
+
+    function onDateOrModeChange() {
+      syncCumulativeInputWithDate();
+      updateLivePreview();
+    }
+
+    function onManualCumulativeInput() {
+      manualCumulativeOverride = true;
+      updateLivePreview();
+    }
+
+    function resetCumulativeToAuto() {
+      manualCumulativeOverride = false;
+      syncCumulativeInputWithDate();
+      updateLivePreview();
+      showToast('คำนวณหน่วยสะสมก่อนชาร์จจากยอดเดือนนี้อัตโนมัติแล้วครับ', 'info');
+    }
+
+    function calcMetrics(startSoc, endSoc, tariffMode, prevCumulativeKwh = 0) {
       const s = Math.max(0, Math.min(100, Number(startSoc) || 0));
       const e = Math.max(0, Math.min(100, Number(endSoc) || 0));
       const addedPct = Math.max(0, e - s);
       const netKwh = (addedPct / 100) * Number(config.capacityKwh);
       const grossKwh = netKwh * (1 + Number(config.lossRate));
-      const unitRate = config.rates[tariffMode] ?? config.rates['Flat'];
-      const cost = grossKwh * Number(unitRate);
       const co2Saved = netKwh * Number(config.co2Factor);
+
+      let cost = 0;
+      let effectiveRate = 0;
+      const beforeKwh = Math.max(0, Number(prevCumulativeKwh) || 0);
+      const afterKwh = beforeKwh + grossKwh;
+
+      if (tariffMode === 'Progressive') {
+        const billBefore = computeProgressiveTotalBill(beforeKwh);
+        const billAfter = computeProgressiveTotalBill(afterKwh);
+        cost = Math.max(0, billAfter - billBefore);
+        effectiveRate = grossKwh > 0 ? cost / grossKwh : computeProgressiveTotalBill(beforeKwh + 1) - billBefore;
+      } else {
+        const unitRate = Number(config.rates[tariffMode] ?? config.rates['Flat']);
+        cost = grossKwh * unitRate;
+        effectiveRate = unitRate;
+      }
 
       let penalty = 0;
       if (s < 15) penalty += (15 - s) * 1.5;
       if (e > 90) penalty += (e - 90) * 1.2;
       const score = Math.round(Math.max(50, Math.min(100, 100 - penalty)));
 
-      return { addedPct, netKwh, grossKwh, cost, co2Saved, score };
+      return { addedPct, netKwh, grossKwh, cost, effectiveRate, beforeKwh, afterKwh, co2Saved, score };
     }
 
     function updateLivePreview() {
       const s = Number(document.getElementById('startSoc').value || 0);
       const e = Number(document.getElementById('endSoc').value || 0);
       const mode = document.getElementById('tariffMode').value;
-      const m = calcMetrics(s, e, mode);
+      const prevKwh = Number(document.getElementById('prevMonthKwhInput')?.value || 0);
+
+      const progPanel = document.getElementById('progressivePanel');
+      if (progPanel) {
+        progPanel.classList.toggle('hidden', mode !== 'Progressive');
+      }
+
+      const m = calcMetrics(s, e, mode, prevKwh);
 
       document.getElementById('prevPct').textContent = `+${m.addedPct}%`;
       document.getElementById('prevKwh').textContent = `${m.grossKwh.toFixed(2)} kWh`;
       document.getElementById('prevCost').textContent = `฿${m.cost.toFixed(2)}`;
       document.getElementById('prevCo2').textContent = `${m.co2Saved.toFixed(2)} kg`;
 
+      if (mode === 'Progressive') {
+        const rangeEl = document.getElementById('progRangeText');
+        const rateEl = document.getElementById('progEffectiveRate');
+        if (rangeEl) rangeEl.textContent = `${m.beforeKwh.toFixed(1)} → ${m.afterKwh.toFixed(1)} kWh`;
+        if (rateEl) rateEl.textContent = `฿${m.effectiveRate.toFixed(2)} / หน่วย`;
+      }
+
       const modeLabels = {
         'Flat': '🏠 เรทปกติ / เหมาจ่าย',
+        'Progressive': '📈 ขั้นบันไดตามหน่วยสะสม',
         'Off-Peak': '🌙 TOU Off-Peak',
         'On-Peak': '☀️ TOU On-Peak'
       };
@@ -1029,6 +1181,8 @@ function doPost(e) {
           note: String(row.note || '')
         }));
         saveLogsToStorage();
+        syncCumulativeInputWithDate();
+        updateLivePreview();
         renderAll();
         setSyncBadge('ok', 'Sheet Synced');
         if (notify) showToast(`ซิงก์ข้อมูลจาก Google Sheet แล้ว (${logs.length} รายการ)`, 'success');
@@ -1067,7 +1221,8 @@ function doPost(e) {
       const startSoc = Number(document.getElementById('startSoc').value);
       const endSoc = Number(document.getElementById('endSoc').value);
       const tariffMode = document.getElementById('tariffMode').value;
-      const note = document.getElementById('chargeNote').value.trim();
+      const prevKwh = Number(document.getElementById('prevMonthKwhInput')?.value || 0);
+      const rawNote = document.getElementById('chargeNote').value.trim();
 
       if (!dateStr) return;
       if (endSoc < startSoc) {
@@ -1075,7 +1230,12 @@ function doPost(e) {
         return;
       }
 
-      const m = calcMetrics(startSoc, endSoc, tariffMode);
+      const m = calcMetrics(startSoc, endSoc, tariffMode, prevKwh);
+      const tierTag = tariffMode === 'Progressive'
+        ? `[สะสม ${m.beforeKwh.toFixed(0)}→${m.afterKwh.toFixed(0)} หน่วย @฿${m.effectiveRate.toFixed(2)}]`
+        : '';
+      const finalNote = [tierTag, rawNote].filter(Boolean).join(' ');
+
       const entry = {
         id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `chg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         date: dateStr,
@@ -1089,12 +1249,15 @@ function doPost(e) {
         cost: Number(m.cost.toFixed(2)),
         co2Saved: Number(m.co2Saved.toFixed(2)),
         score: m.score,
-        note
+        note: finalNote
       };
 
       logs.unshift(entry);
       saveLogsToStorage();
       document.getElementById('chargeNote').value = '';
+      manualCumulativeOverride = false;
+      syncCumulativeInputWithDate();
+      updateLivePreview();
       renderAll();
       showToast('บันทึกรอบชาร์จเรียบร้อยแล้วครับ', 'success');
 
@@ -1108,6 +1271,8 @@ function doPost(e) {
       const target = logs.find(item => String(item.id) === String(id));
       logs = logs.filter(item => String(item.id) !== String(id));
       saveLogsToStorage();
+      syncCumulativeInputWithDate();
+      updateLivePreview();
       renderAll();
       showToast('ลบรายการชาร์จแล้วครับ', 'info');
       if (config.webhookUrl && target && target.rowNum) {
@@ -1122,19 +1287,21 @@ function doPost(e) {
       }
       logs = [];
       saveLogsToStorage();
+      syncCumulativeInputWithDate();
+      updateLivePreview();
       renderAll();
       showToast('ล้างแคชในเครื่องแล้ว (ข้อมูลใน Google Sheet ยังอยู่ครบ)', 'info');
     }
 
     async function seedSampleData() {
       const samples = [
-        { date: '2026-10-12', startSoc: 30, endSoc: 80, tariffMode: 'Flat', note: 'ชาร์จไฟบ้านเรทปกติ' },
-        { date: '2026-10-25', startSoc: 22, endSoc: 85, tariffMode: 'Flat', note: 'เติมไฟก่อนทำงาน' },
-        { date: '2026-11-08', startSoc: 28, endSoc: 80, tariffMode: 'Flat', note: 'เสียบชาร์จที่บ้าน' },
-        { date: '2026-11-22', startSoc: 25, endSoc: 90, tariffMode: 'Off-Peak', note: 'เตรียมตัวเดินทางไกล' }
+        { date: '2026-10-12', startSoc: 30, endSoc: 80, tariffMode: 'Flat', prevKwh: 0, note: 'ชาร์จไฟบ้านเรทปกติ' },
+        { date: '2026-10-25', startSoc: 22, endSoc: 85, tariffMode: 'Progressive', prevKwh: 180, note: 'คิดตามหน่วยสะสม 180→215' },
+        { date: '2026-11-08', startSoc: 28, endSoc: 80, tariffMode: 'Progressive', prevKwh: 320, note: 'คิดตามหน่วยสะสม 320→351' },
+        { date: '2026-11-22', startSoc: 25, endSoc: 90, tariffMode: 'Off-Peak', prevKwh: 0, note: 'เตรียมตัวเดินทางไกล' }
       ];
       const added = samples.map((s, idx) => {
-        const m = calcMetrics(s.startSoc, s.endSoc, s.tariffMode);
+        const m = calcMetrics(s.startSoc, s.endSoc, s.tariffMode, s.prevKwh);
         return {
           id: `sample-${Date.now()}-${idx}`,
           date: s.date,
@@ -1153,6 +1320,8 @@ function doPost(e) {
       });
       logs = [...added, ...logs];
       saveLogsToStorage();
+      syncCumulativeInputWithDate();
+      updateLivePreview();
       renderAll();
       showToast('เติมข้อมูลตัวอย่าง 4 รายการแล้วครับ', 'success');
 
@@ -1238,6 +1407,8 @@ function doPost(e) {
                   ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                   : item.tariffMode === 'On-Peak'
                   ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                  : item.tariffMode === 'Progressive'
+                  ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300'
                   : 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
               }">${escapeHtml(String(item.tariffMode))}</span>
             </td>
@@ -1469,6 +1640,99 @@ function doPost(e) {
     }
 
     // --- MODALS & SETTINGS ---
+    function renderTierModalTable() {
+      const tbody = document.getElementById('tierTableBody');
+      if (!tbody) return;
+      const tiers = config.progressiveTiers || DEFAULT_PROGRESSIVE_TIERS;
+      let prevUnits = 0;
+      let prevBill = 0;
+
+      tbody.innerHTML = tiers.map((t, idx) => {
+        const units = Number(t.units);
+        const bill = Number(t.bill);
+        const avgRate = units > 0 ? bill / units : 0;
+        const span = units - prevUnits;
+        const marginalRate = span > 0 ? (bill - prevBill) / span : 0;
+        const rangeLabel = `${prevUnits + (prevUnits === 0 ? 0 : 1)} – ${units} หน่วย`;
+
+        prevUnits = units;
+        prevBill = bill;
+
+        return `
+          <tr class="hover:bg-slate-100/70 dark:hover:bg-slate-800/40">
+            <td class="py-2.5 px-3 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">
+              <div>${units} kWh</div>
+              <div class="text-[11px] text-slate-400">${rangeLabel}</div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-1">
+                <span class="text-slate-400 text-xs">฿</span>
+                <input type="number" step="1" min="0" data-tier-idx="${idx}" value="${bill}" oninput="updateTierPreviewRow(this)" class="w-28 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+            </td>
+            <td id="tierAvg-${idx}" class="py-2.5 px-3 text-right text-slate-600 dark:text-slate-300 font-mono whitespace-nowrap">
+              ฿${avgRate.toFixed(2)}
+            </td>
+            <td id="tierMarg-${idx}" class="py-2.5 px-3 text-right font-semibold text-emerald-600 dark:text-emerald-300 font-mono whitespace-nowrap">
+              ฿${marginalRate.toFixed(2)}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateTierPreviewRow() {
+      const inputs = Array.from(document.querySelectorAll('#tierTableBody input[data-tier-idx]'));
+      const tiers = config.progressiveTiers || DEFAULT_PROGRESSIVE_TIERS;
+      let prevUnits = 0;
+      let prevBill = 0;
+
+      inputs.forEach((inp, idx) => {
+        const units = Number(tiers[idx].units);
+        const bill = Math.max(0, Number(inp.value) || 0);
+        const avgRate = units > 0 ? bill / units : 0;
+        const span = units - prevUnits;
+        const marginalRate = span > 0 ? (bill - prevBill) / span : 0;
+
+        const avgEl = document.getElementById(`tierAvg-${idx}`);
+        const margEl = document.getElementById(`tierMarg-${idx}`);
+        if (avgEl) avgEl.textContent = `฿${avgRate.toFixed(2)}`;
+        if (margEl) margEl.textContent = `฿${marginalRate.toFixed(2)}`;
+
+        prevUnits = units;
+        prevBill = bill;
+      });
+    }
+
+    function saveTiers() {
+      const baseHome = Math.max(0, Number(document.getElementById('cfgBaseHomeKwh')?.value) || 0);
+      config.baseHomeKwh = baseHome;
+
+      const inputs = Array.from(document.querySelectorAll('#tierTableBody input[data-tier-idx]'));
+      inputs.forEach((inp, idx) => {
+        const val = Math.max(0, Number(inp.value) || 0);
+        if (config.progressiveTiers[idx]) {
+          config.progressiveTiers[idx].bill = val;
+        }
+      });
+
+      saveConfigToStorage();
+      manualCumulativeOverride = false;
+      syncCumulativeInputWithDate();
+      updateLivePreview();
+      closeModal('tierModal');
+      showToast('บันทึกตารางเรทค่าไฟขั้นบันไดแล้วครับ', 'success');
+    }
+
+    function resetTiersToDefault() {
+      config.baseHomeKwh = 0;
+      config.progressiveTiers = DEFAULT_PROGRESSIVE_TIERS.map(t => ({ ...t }));
+      const baseEl = document.getElementById('cfgBaseHomeKwh');
+      if (baseEl) baseEl.value = 0;
+      renderTierModalTable();
+      showToast('รีเซ็ตตารางเรทขั้นบันไดเป็นค่าเริ่มต้นแล้วครับ', 'info');
+    }
+
     function openModal(id) {
       if (id === 'settingsModal') {
         document.getElementById('cfgCapacity').value = config.capacityKwh;
@@ -1478,6 +1742,10 @@ function doPost(e) {
         document.getElementById('cfgOnPeak').value = config.rates['On-Peak'];
         document.getElementById('cfgCo2Factor').value = config.co2Factor;
         document.getElementById('cfgDriveImgId').value = config.driveImgId || DEFAULT_DRIVE_IMG_ID;
+      } else if (id === 'tierModal') {
+        const baseEl = document.getElementById('cfgBaseHomeKwh');
+        if (baseEl) baseEl.value = Number(config.baseHomeKwh) || 0;
+        renderTierModalTable();
       } else if (id === 'syncModal') {
         document.getElementById('cfgWebhookUrl').value = config.webhookUrl || DEFAULT_WEBHOOK_URL;
       }
@@ -1552,6 +1820,7 @@ function doPost(e) {
       applyHeroImage();
       document.getElementById('chargeDate').value = new Date().toISOString().slice(0, 10);
       document.getElementById('tariffMode').value = config.defaultTariff || 'Flat';
+      syncCumulativeInputWithDate();
       renderTip();
       updateLivePreview();
       renderAll();
